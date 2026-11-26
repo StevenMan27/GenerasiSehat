@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tindak Lanjut Laporan Tanda Bahaya Ibu & Koordinasi Rujukan — Portal Bidan Generasi Sehat.">
+  <title>Tindak Lanjut &amp; Rujukan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- Switcher: Laporan Tanda Bahaya Ibu vs Rujukan & Koordinasi Darurat (Figma Row 2 Frames 5 & 6) -->
+        <div class="tl-top-tabs stagger-1">
+          <button type="button" class="tl-tab is-active" data-tab="laporan">Tindak Lanjut Laporan Ibu</button>
+          <button type="button" class="tl-tab" data-tab="rujukan">Rujukan &amp; Koordinasi Darurat</button>
+        </div>
+
+        <!-- TAB 1: TINDAK LANJUT LAPORAN IBU (Figma Row 2 Frame 5) -->
+        <div id="tl-panel-laporan" class="tl-split stagger-2">
+          <section class="card">
+            <h2 class="tl-title">Laporan Tanda Bahaya Masuk</h2>
+            <p class="tl-sub">Laporan gejala yang dikirim Ibu dari aplikasi Buku KIA Digital</p>
+            <div id="tl-report-list" class="tl-list-stack"></div>
+          </section>
+
+          <section id="tl-report-detail" class="card"></section>
+        </div>
+
+        <!-- TAB 2: RUJUKAN & KOORDINASI DARURAT (Figma Row 2 Frame 6) -->
+        <div id="tl-panel-rujukan" class="tl-split is-hidden">
+          <section class="card">
+            <h2 class="tl-title">Status Jalur Rujukan Ibu (Real-Time)</h2>
+            <p class="tl-sub">Perubahan tahapan di bawah langsung tampil pada halaman Bantuan Darurat Ibu</p>
+
+            <div class="ref-patient-box">
+              <div>
+                <strong id="ref-bidan-mother">Ibu Rehani Situmorang</strong>
+                <span class="tl-sub">Desa Lumban Gaol &bull; Posyandu Melati &bull; Gol. Darah O+</span>
+              </div>
+              <span id="ref-current-pill" class="badge badge-green">Diproses</span>
+            </div>
+
+            <div class="ref-stage-selector" id="ref-stage-buttons">
+              <button type="button" class="stage-btn" data-stage="Siaga">1. Siaga Posyandu</button>
+              <button type="button" class="stage-btn" data-stage="Diproses">2. Diproses Bidan</button>
+              <button type="button" class="stage-btn" data-stage="Dirujuk">3. Dirujuk ke RS/PKM</button>
+            </div>
+
+            <form id="form-update-referral">
+              <div class="tl-2col">
+                <div class="form-group">
+                  <label for="ref-faskes-1" class="form-label">FKTP / Puskesmas Pengantar</label>
+                  <input type="text" id="ref-faskes-1" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="ref-faskes-rs" class="form-label">RS Tujuan Rujukan (PONEK)</label>
+                  <input type="text" id="ref-faskes-rs" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ref-ambulance" class="form-label">Kesiapan Transportasi / Ambulans Desa</label>
+                <input type="text" id="ref-ambulance" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="ref-diag-note" class="form-label">Catatan Klinis &amp; Instruksi untuk Ibu/Keluarga</label>
+                <textarea id="ref-diag-note" class="form-textarea" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Simpan &amp; Sinkronkan Status Rujukan</button>
+            </form>
+          </section>
+
+          <aside class="card">
+            <h2 class="tl-title">Protokol Rujukan Maternal &amp; Neonatal</h2>
+            <p class="tl-sub">Checklist kesiapan BAKSOKUDA sebelum pemberangkatan</p>
+            <ul class="baksokuda-list">
+              <li><strong>B — Bidan:</strong> Pendampingan tenaga kesehatan selama perjalanan rujukan.</li>
+              <li><strong>A — Alat:</strong> Kit resusitasi, oksigen, tensimeter, dan partus set darurat.</li>
+              <li><strong>K — Keluarga:</strong> Suami/keluarga ikut mendampingi persetujuan tindakan medis.</li>
+              <li><strong>S — Surat:</strong> Surat pengantar rujukan &amp; Ringkasan Buku KIA Digital.</li>
+              <li><strong>O — Obat:</strong> MgSO4 (bila preeklamsia), cairan infus RL, uterotonika.</li>
+              <li><strong>K — Kendaraan:</strong> Ambulans Puskesmas Balige / Mobil Siaga Desa aktif.</li>
+              <li><strong>D — Darah:</strong> Konfirmasi pendonor golongan darah sesuai pasien.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

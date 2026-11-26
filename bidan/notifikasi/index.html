@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pusat Notifikasi Bidan — Portal Layanan KIA Generasi Sehat.">
+  <title>Pusat Notifikasi Bidan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- Filter & Mark Read Bar (Exact Figma Row 3 Frame 6) -->
+        <div class="bn-top-bar stagger-1">
+          <div class="bn-pills">
+            <button type="button" class="bn-pill is-active" data-cat="Semua">Semua</button>
+            <button type="button" class="bn-pill" data-cat="Darurat">Darurat &amp; Rujukan</button>
+            <button type="button" class="bn-pill" data-cat="Jadwal">Pengajuan Jadwal</button>
+            <button type="button" class="bn-pill" data-cat="Imunisasi">Imunisasi &amp; KIPI</button>
+          </div>
+          <button type="button" id="btn-mark-all-bidan-read" class="btn btn-outline btn-sm">Tandai Semua Dibaca</button>
+        </div>
+
+        <div class="bn-master-detail stagger-2">
+          <section class="card">
+            <h2 class="bn-title">Notifikasi Masuk</h2>
+            <div id="bn-list" class="bn-stack"></div>
+          </section>
+
+          <section id="bn-detail" class="card"></section>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

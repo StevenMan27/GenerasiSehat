@@ -1,0 +1,216 @@
+/* Generasi Sehat — Bidan Dashboard Styles (bidan/dashboard/style.css) */
+
+.greeting-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%);
+}
+
+.greet-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gs-navy);
+}
+
+.greet-sub {
+  font-size: var(--text-xs);
+  color: var(--gs-text-muted);
+  margin-top: 3px;
+}
+
+.greet-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-main-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .dash-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dash-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.card-link {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-primary);
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+.priority-stack,
+.agenda-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prio-row {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gs-danger-border);
+  background-color: var(--gs-danger-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prio-row.is-amber {
+  background-color: var(--gs-warning-soft);
+  border-color: var(--gs-warning-border);
+}
+
+.prio-row-title {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.prio-row-sub {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  margin-top: 2px;
+}
+
+.agenda-row {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gs-border);
+  background-color: var(--gs-surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.agenda-row strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--gs-text);
+}
+
+.agenda-row span {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+}
+
+/* Referral Stepper */
+.ref-mother-line {
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  font-weight: 600;
+  margin-top: -6px;
+  margin-bottom: 12px;
+}
+
+.dash-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.d-step {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gs-surface-muted);
+  border: 1px solid var(--gs-border);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gs-text-muted);
+}
+
+.d-step.is-done {
+  background-color: var(--gs-success-bg);
+  border-color: var(--gs-success-border);
+  color: #15803D;
+}
+
+/* Coverage Bars */
+.cov-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cov-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  margin-bottom: 5px;
+}
+
+.cov-row strong {
+  color: var(--gs-navy);
+}
+
+.w-92 { width: 92%; }
+.w-86 { width: 86%; }
+.w-74 { width: 74%; }
+
+.dark-cta-box {
+  background: linear-gradient(135deg, var(--gs-navy) 0%, var(--gs-navy-dark) 100%);
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dark-cta-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #93C5FD;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dark-cta-box h4 {
+  font-size: var(--text-md);
+  font-weight: 800;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.dark-cta-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

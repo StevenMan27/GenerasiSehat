@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil & Akun Ibu serta Ringkasan Buku KIA Digital — Generasi Sehat.">
+  <title>Profil &amp; Buku KIA — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Switcher: Profil Akun Ibu vs Ringkasan Buku KIA (Figma Row 2 Frames 5 & 6) -->
+      <div class="tab-pills no-print" role="tablist" aria-label="Menu Profil & Buku KIA">
+        <button type="button" class="tab-pill is-active" data-view="profile">Profil &amp; Akun Ibu</button>
+        <button type="button" class="tab-pill" data-view="kia">Ringkasan Buku KIA</button>
+      </div>
+
+      <!-- VIEW 1: PROFIL & AKUN IBU (Figma Row 2 Frame 5) -->
+      <div id="prof-view-main" class="prof-panel">
+        <section class="card prof-identity-card">
+          <div class="prof-id-row">
+            <span class="prof-avatar">RS</span>
+            <div class="prof-id-info">
+              <h2 id="prof-ibu-name" class="prof-name">Rehani Situmorang</h2>
+              <p id="prof-ibu-meta" class="prof-sub">NIK 1212015408960002 &bull; 0812-6410-3882</p>
+              <div class="prof-badges">
+                <span class="badge badge-green">Terverifikasi KIA</span>
+                <span id="prof-posyandu-badge" class="badge badge-blue">Posyandu Melati</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btn-edit-ibu-profile" class="btn btn-outline btn-sm btn-block mt-10">Ubah Data Kontak &amp; Posyandu</button>
+        </section>
+
+        <!-- Anggota Keluarga Terdaftar (Anak) -->
+        <section class="card prof-section-card">
+          <div class="prof-sec-head">
+            <h3 class="prof-sec-title">Anggota Keluarga Terdaftar</h3>
+            <button type="button" id="btn-open-add-child" class="prof-add-link">+ Tambah Anak</button>
+          </div>
+          <div id="prof-children-list" class="prof-children-list"></div>
+        </section>
+
+        <!-- Bidan Pendamping -->
+        <section class="card prof-midwife-card">
+          <div class="prof-midwife-left">
+            <span class="avatar-circle">BL</span>
+            <div>
+              <strong id="prof-bidan-name">Bidan Lestari Nainggolan</strong>
+              <span id="prof-bidan-place">Puskesmas Balige &bull; Posyandu Melati</span>
+            </div>
+          </div>
+          <a href="../darurat/index.html" class="btn btn-outline btn-sm">Hubungi</a>
+        </section>
+
+        <!-- Pengaturan & Notifikasi -->
+        <section class="card prof-section-card">
+          <h3 class="prof-sec-title">Pengaturan &amp; Notifikasi</h3>
+
+          <div class="prof-switch-item">
+            <div>
+              <strong>Pengingat WhatsApp Otomatis</strong>
+              <span>Jadwal imunisasi anak &amp; pemeriksaan ANC</span>
+            </div>
+            <label class="switch" aria-label="WhatsApp Otomatis">
+              <input type="checkbox" id="prof-sw-wa" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="prof-switch-item">
+            <div>
+              <strong>Notifikasi Darurat &amp; Rujukan</strong>
+              <span>Pembaruan status tindak lanjut Bidan</span>
+            </div>
+            <label class="switch" aria-label="Notifikasi Aplikasi">
+              <input type="checkbox" id="prof-sw-app" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-jump-kia" class="kia-jump-btn">
+            <span>Lihat &amp; Unduh Buku KIA Lengkap (PDF)</span>
+            <span>&rsaquo;</span>
+          </button>
+
+          <button type="button" id="btn-reset-data-ibu" class="kia-jump-btn is-muted">
+            <span>Reset Data Demo ke Kondisi Awal</span>
+            <span>&#8635;</span>
+          </button>
+        </section>
+
+        <!-- Tombol Keluar Akun (Logout) -->
+        <button type="button" id="btn-ibu-logout" class="btn btn-danger-outline btn-lg btn-block">
+          Keluar Akun (Logout)
+        </button>
+      </div>
+
+      <!-- VIEW 2: RINGKASAN BUKU KIA DIGITAL (Exact Figma Row 2 Frame 6) -->
+      <div id="prof-view-kia" class="prof-panel is-hidden">
+        <section class="card kia-summary-sheet">
+          <div class="kia-sheet-top">
+            <span class="badge badge-green">Dokumen Resmi Buku KIA</span>
+            <span class="kia-date-tag">Diperbarui: Nov 2026</span>
+          </div>
+
+          <h2 class="kia-sheet-title">BUKU KESEHATAN IBU DAN ANAK (KIA DIGITAL)</h2>
+          <p id="kia-sheet-loc" class="kia-sheet-sub">Posyandu Melati — Desa Lumban Gaol · Puskesmas Balige</p>
+
+          <div id="kia-fields-stack" class="kia-fields-stack"></div>
+
+          <div class="kia-actions no-print">
+            <button type="button" id="btn-print-kia" class="btn btn-primary btn-lg btn-block">
+              Simpan PDF / Cetak Ringkasan KIA
+            </button>
+            <button type="button" id="btn-share-kia" class="btn btn-outline btn-lg btn-block">
+              Bagikan ke Suami / Keluarga via WA
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="gs-creator-footer no-print">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav no-print" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <!-- Modal Edit Profil Ibu -->
+  <div id="modal-edit-ibu" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-ibu-title">
+    <div class="modal-dialog">
+      <h3 id="edit-ibu-title" class="modal-h3">Ubah Data Kontak Ibu</h3>
+      <form id="form-edit-ibu">
+        <div class="form-group">
+          <label for="edit-ibu-name" class="form-label">Nama Lengkap Ibu</label>
+          <input type="text" id="edit-ibu-name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-ibu-phone" class="form-label">Nomor WhatsApp Aktif</label>
+          <input type="tel" id="edit-ibu-phone" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-ibu-address" class="form-label">Alamat Desa / Kecamatan</label>
+          <input type="text" id="edit-ibu-address" class="form-input" required>
+        </div>
+        <div class="modal-btn-pair">
+          <button type="button" id="btn-cancel-edit-ibu" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Data Anak -->
+  <div id="modal-add-child" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-child-title">
+    <div class="modal-dialog">
+      <h3 id="add-child-title" class="modal-h3">Tambah Anggota Anak</h3>
+      <form id="form-add-child">
+        <div class="form-group">
+          <label for="child-name-in" class="form-label">Nama Lengkap Anak</label>
+          <input type="text" id="child-name-in" class="form-input" placeholder="Contoh: Samuel Situmorang" required>
+        </div>
+        <div class="form-group">
+          <label for="child-age-in" class="form-label">Usia Saat Ini</label>
+          <input type="text" id="child-age-in" class="form-input" placeholder="Contoh: 2 Bulan" required>
+        </div>
+        <div class="form-group">
+          <label for="child-weight-in" class="form-label">Berat Badan (kg)</label>
+          <input type="number" step="0.1" id="child-weight-in" class="form-input" placeholder="5.2" required>
+        </div>
+        <div class="modal-btn-pair">
+          <button type="button" id="btn-cancel-add-child" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Anak</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

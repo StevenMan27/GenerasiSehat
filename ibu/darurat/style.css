@@ -1,0 +1,272 @@
+/* Generasi Sehat — Ibu Bantuan Darurat Styles (ibu/darurat/style.css) */
+
+.sos-red-banner {
+  width: 100%;
+  background: linear-gradient(135deg, #E11D48 0%, var(--gs-danger) 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+}
+
+.sos-phone-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: var(--gs-danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sos-phone-circle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sos-copy {
+  flex: 1;
+}
+
+.sos-copy strong {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.sos-copy span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sos-arrow {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.midwife-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.midwife-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.midwife-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.midwife-meta strong {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.midwife-meta span {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+}
+
+.midwife-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Referral Stepper */
+.referral-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ref-title {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.ref-sub {
+  font-size: 11px;
+  color: var(--gs-text-muted);
+}
+
+.ref-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.ref-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+
+.ref-step-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: var(--gs-text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ref-step.is-done .ref-step-circle {
+  background-color: var(--gs-success);
+  border-color: var(--gs-success);
+  color: #FFFFFF;
+}
+
+.ref-step-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gs-text-muted);
+}
+
+.ref-step.is-done .ref-step-label {
+  color: var(--gs-navy);
+}
+
+.ref-note {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  background-color: var(--gs-surface-muted);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  line-height: 1.45;
+}
+
+/* Faskes */
+.faskes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.faskes-heading {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.faskes-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.faskes-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faskes-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.faskes-icon.is-blue { background-color: var(--gs-primary-soft); color: var(--gs-primary); }
+.faskes-icon.is-red { background-color: var(--gs-danger-bg); color: var(--gs-danger); }
+
+.faskes-left strong {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.faskes-left span {
+  font-size: 11px;
+  color: var(--gs-text-muted);
+}
+
+.bring-box {
+  background-color: var(--gs-primary-soft);
+  border: 1px solid var(--gs-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 13px 15px;
+}
+
+.bring-box strong {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--gs-navy);
+  margin-bottom: 3px;
+}
+
+.bring-box p {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  line-height: 1.5;
+}
+
+.sos-dialog {
+  text-align: center;
+  max-width: 350px;
+}
+
+.sos-modal-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gs-danger-bg);
+  color: var(--gs-danger);
+  font-size: 10.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.sos-modal-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gs-navy);
+}
+
+.sos-modal-desc {
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  margin: 8px 0 16px;
+  line-height: 1.55;
+}
+
+.mt-6 {
+  margin-top: 6px;
+}

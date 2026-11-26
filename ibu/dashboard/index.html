@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beranda Ibu — Jadwal Imunisasi Anak & Pemantauan Kehamilan Generasi Sehat.">
+  <title>Beranda Ibu — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- 2 Hero Summary Cards (Exact Figma Row 2 Frame 1) -->
+      <section class="hero-summary-grid stagger-1" aria-label="Ringkasan Status Ibu dan Anak">
+        <a href="../kehamilan/index.html" class="summary-tile tile-blue hover-lift">
+          <span class="tile-tag">Kehamilan &middot; TM II</span>
+          <strong id="dash-preg-age" class="tile-big">23 mgg 4 hr</strong>
+          <span id="dash-preg-hpl" class="tile-meta">HPL: 19 Mar 2027</span>
+        </a>
+
+        <a href="../jadwal/index.html" class="summary-tile tile-amber hover-lift">
+          <span class="tile-tag">Imunisasi Anak</span>
+          <strong id="dash-next-countdown" class="tile-big">7 hari lagi</strong>
+          <span id="dash-next-vaccine" class="tile-meta">DPT-HB-Hib 4 &middot; Nadia</span>
+        </a>
+      </section>
+
+      <!-- 4 Quick Action Buttons (Ubah Jadwal, Cek Bahaya, Darurat 119, Buku KIA) -->
+      <section class="quick-actions-card card stagger-1" aria-label="Aksi Cepat">
+        <a href="../jadwal/index.html?mode=reschedule" class="quick-act-btn pressable">
+          <span class="qa-icon is-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span>Ubah Jadwal</span>
+        </a>
+
+        <a href="../tanda-bahaya/index.html" class="quick-act-btn pressable">
+          <span class="qa-icon is-soft-red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+          <span>Cek Bahaya</span>
+        </a>
+
+        <a href="../darurat/index.html" class="quick-act-btn pressable">
+          <span class="qa-icon is-solid-red pulse-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span>Darurat 119</span>
+        </a>
+
+        <a href="../profil/index.html?kia=1" class="quick-act-btn pressable">
+          <span class="qa-icon is-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span>Buku KIA</span>
+        </a>
+      </section>
+
+      <!-- Progress Kelengkapan Imunisasi Anak -->
+      <section class="card progress-card stagger-2" aria-label="Kelengkapan Imunisasi Anak">
+        <div class="section-head-row">
+          <div>
+            <h2 class="section-sm-title">Kelengkapan Imunisasi Nadia</h2>
+            <p id="dash-vax-caption" class="section-sm-sub">6 dari 9 dosis imunisasi dasar &amp; lanjutan selesai</p>
+          </div>
+          <span id="dash-vax-pct" class="badge badge-blue">67%</span>
+        </div>
+        <div class="progress-track">
+          <div id="dash-vax-bar" class="progress-fill prog-w-67"></div>
+        </div>
+      </section>
+
+      <!-- Agenda Terdekat -->
+      <section class="agenda-section stagger-2" aria-label="Agenda Terdekat">
+        <div class="section-head-row">
+          <h2 class="section-title">Agenda Terdekat</h2>
+          <a href="../jadwal/index.html" class="see-all-link">Lihat semua</a>
+        </div>
+        <div id="dash-agenda-list" class="agenda-list"></div>
+      </section>
+
+      <!-- Status Laporan KIA Banner (Green Figma Card) -->
+      <a href="../riwayat/index.html" id="dash-status-banner" class="status-green-banner hover-lift stagger-3">
+        <div class="status-green-icon">&#10003;</div>
+        <div class="status-green-body">
+          <strong id="dash-report-title">Catatan Buku KIA &amp; Imunisasi Terverifikasi</strong>
+          <span id="dash-report-sub">Bidan Lestari &middot; Posyandu Melati Dusun II</span>
+        </div>
+        <span class="banner-chevron">&rsaquo;</span>
+      </a>
+
+      <!-- Dark Navy Edukasi Recommendation Banner (Exact Figma Bottom Card) -->
+      <a href="../edukasi/index.html?article=art1" class="edu-navy-banner hover-lift stagger-4">
+        <div class="edu-navy-body">
+          <span class="edu-rec-pill">Rekomendasi Bacaan KIA</span>
+          <strong id="dash-featured-title">Tablet Tambah Darah (TTD/MMS) saat Trimester 1–3</strong>
+        </div>
+        <span class="banner-chevron">&rsaquo;</span>
+      </a>
+
+      <!-- Quick Logout Bar -->
+      <div class="dash-account-strip">
+        <span id="dash-logged-label">Masuk sebagai IbuSehat</span>
+        <button type="button" id="btn-dash-logout" class="dash-logout-link">Keluar Akun</button>
+      </div>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <!-- Modal Detail Agenda Cepat -->
+  <div id="modal-agenda-detail" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title">
+    <div class="modal-dialog">
+      <h3 id="agenda-modal-title" class="agenda-modal-heading">Detail Jadwal</h3>
+      <div id="agenda-modal-body" class="agenda-modal-content"></div>
+      <div class="agenda-modal-actions">
+        <a id="agenda-modal-reschedule" href="../jadwal/index.html?mode=reschedule" class="btn btn-outline btn-sm">Ubah Jadwal</a>
+        <button type="button" id="btn-close-agenda-modal" class="btn btn-primary btn-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

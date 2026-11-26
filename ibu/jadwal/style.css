@@ -1,0 +1,373 @@
+/* Generasi Sehat — Ibu Jadwal Imunisasi Styles (ibu/jadwal/style.css) */
+
+.subview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subview-panel.is-hidden {
+  display: none;
+}
+
+.priority-vax-card {
+  border-color: #C9DDFB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+}
+
+.priority-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gs-navy);
+  margin-top: 8px;
+}
+
+.priority-sub {
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  margin-top: 3px;
+}
+
+.priority-datetime {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gs-primary-soft);
+  color: var(--gs-navy);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.priority-btn-row {
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sec-heading {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.filter-text-btn {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-primary);
+}
+
+.vax-card-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vax-list-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--gs-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vax-list-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vax-list-name {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.vax-list-meta {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+  margin-top: 2px;
+}
+
+.vax-pending-note {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--gs-warning-soft);
+  color: #92400E;
+}
+
+.vax-item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Reminder Preferences */
+.reminder-pref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pref-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #EEF3FA;
+}
+
+.pref-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--gs-text);
+}
+
+.pref-sub {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+}
+
+/* Reschedule Form (Figma Row 2 Frame 3) */
+.reschedule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.current-vax-box {
+  background-color: var(--gs-surface-muted);
+  border: 1px solid var(--gs-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.small-caps-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gs-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.res-vax-select {
+  margin-top: 8px;
+  font-weight: 700;
+  background-color: #FFFFFF;
+}
+
+.current-vax-meta {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  margin-top: 6px;
+}
+
+.picker-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.month-caption {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gs-primary);
+}
+
+.date-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.date-chip {
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--gs-border);
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.18s ease;
+}
+
+.date-chip-day {
+  font-size: 10px;
+  color: var(--gs-text-muted);
+  font-weight: 600;
+}
+
+.date-chip-num {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.date-chip.is-selected {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+  box-shadow: 0 4px 10px rgba(70, 134, 236, 0.28);
+}
+
+.date-chip.is-selected .date-chip-day,
+.date-chip.is-selected .date-chip-num {
+  color: #FFFFFF;
+}
+
+.time-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.time-chip,
+.reason-chip {
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--gs-border);
+  background-color: #FFFFFF;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text-secondary);
+  transition: all 0.18s ease;
+}
+
+.time-chip.is-selected,
+.reason-chip.is-selected {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+  color: #FFFFFF;
+}
+
+.reason-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.consent-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.consent-check-row input {
+  margin-top: 2px;
+}
+
+.cancel-res-btn {
+  margin-top: -6px;
+}
+
+/* Vaccine Guide Card (Figma Row 2 Frame 4) */
+.vax-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vax-guide-card .badge {
+  align-self: flex-start;
+}
+
+.guide-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gs-navy);
+  line-height: 1.3;
+}
+
+.guide-meta {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+}
+
+.guide-subhead {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+  margin-top: 4px;
+}
+
+.guide-p {
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  line-height: 1.6;
+}
+
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  line-height: 1.5;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--gs-navy);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kipi-callout {
+  margin-top: 4px;
+  background-color: var(--gs-warning-soft);
+  border: 1px solid var(--gs-warning-border);
+  border-radius: var(--radius-md);
+  padding: 12px 13px;
+}
+
+.kipi-callout strong {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 4px;
+}
+
+.kipi-callout p {
+  font-size: 11.5px;
+  color: #78350F;
+  line-height: 1.5;
+}
+
+.guide-action-row {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

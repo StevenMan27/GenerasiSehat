@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tanda Bahaya Kehamilan & Kenali Tanda Bahaya — Generasi Sehat.">
+  <title>Tanda Bahaya Kehamilan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Mode Switch: Periksa Gejala vs Kenali Tanda Bahaya (Figma Row 4 Frames 1-6) -->
+      <div id="danger-top-controls" class="danger-controls">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn is-active" data-mode="check">Lapor Gejala Ibu</button>
+          <button type="button" class="mode-btn" data-mode="learn">Kenali Tanda Bahaya</button>
+        </div>
+
+        <div class="tab-pills" role="tablist" aria-label="Pilih Trimester">
+          <button type="button" class="tab-pill" data-tm="1">TM 1 (0–12)</button>
+          <button type="button" class="tab-pill is-active" data-tm="2">TM 2 (13–27)</button>
+          <button type="button" class="tab-pill" data-tm="3">TM 3 (28–40)</button>
+        </div>
+      </div>
+
+      <!-- MODE 1: PERIKSA & LAPOR GEJALA KE BIDAN -->
+      <section id="panel-danger-check" class="card danger-panel">
+        <div class="panel-head-row">
+          <h2 class="panel-heading">Apakah Ibu mengalami ini?</h2>
+          <span id="tm-range-label" class="tm-week-tag">Minggu 13–27</span>
+        </div>
+
+        <div id="symptom-checklist" class="symptom-list"></div>
+
+        <div class="form-group extra-note-group">
+          <label for="danger-extra-note" class="form-label">Catatan Tambahan Keluhan Ibu (Opsional)</label>
+          <textarea id="danger-extra-note" class="form-textarea" placeholder="Contoh: Keluhan dirasakan sejak pagi ini setelah bangun tidur..."></textarea>
+        </div>
+
+        <div id="danger-eval-box" class="danger-eval-box">
+          <strong id="danger-eval-title">Pilih gejala di atas bila Ibu merasakannya</strong>
+          <p id="danger-eval-desc">Jika terdapat minimal 1 tanda bahaya, kirim laporan agar Bidan Lestari segera menindaklanjuti.</p>
+        </div>
+
+        <button type="button" id="btn-submit-danger" class="btn btn-danger btn-lg btn-block">Kirim ke Bidan Lestari</button>
+        <a href="../darurat/index.html" class="btn btn-danger-outline btn-lg btn-block mt-btn">Hubungi Darurat 119</a>
+      </section>
+
+      <!-- MODE 2: KENALI 6 TANDA BAHAYA PER TRIMESTER -->
+      <section id="panel-danger-learn" class="card danger-panel is-hidden">
+        <div class="panel-head-row">
+          <h2 id="learn-heading" class="panel-heading">6 Tanda Bahaya Trimester II</h2>
+          <span id="learn-range-label" class="tm-week-tag">Minggu 13–27</span>
+        </div>
+
+        <div id="learn-cards-list" class="learn-list"></div>
+
+        <div class="danger-eval-box is-alert">
+          <strong>Mengalami salah satunya?</strong>
+          <p>Jangan menunda pemeriksaan. Segera lapor ke Bidan wilayah atau menuju IGD/Puskesmas terdekat.</p>
+        </div>
+
+        <button type="button" id="btn-switch-to-check" class="btn btn-primary btn-lg btn-block">Lapor Tanda Bahaya Sekarang</button>
+        <a href="../darurat/index.html" class="btn btn-danger-outline btn-lg btn-block mt-btn">Hubungi Darurat 119</a>
+      </section>
+
+      <!-- MODE 3: LAPORAN TERKIRIM (Exact Figma Row 3 Frame 4) -->
+      <section id="panel-danger-sent" class="card sent-confirm-card is-hidden">
+        <div class="sent-check-circle">&#10003;</div>
+        <h2 class="sent-title">Laporan KIA Diterima Bidan</h2>
+        <p class="sent-desc">
+          Laporan tanda bahaya Ibu telah tercatat di sistem dan langsung diteruskan ke <strong>Bidan Lestari Nainggolan</strong> untuk tindak lanjut prioritas.
+        </p>
+
+        <div class="sent-code-box">
+          <span class="sent-code-label">Nomor Laporan KIA</span>
+          <strong id="sent-report-code">KIA-2026-091 &bull; Prioritas Pemantauan</strong>
+          <p id="sent-symptoms-summary" class="sent-symp-text"></p>
+        </div>
+
+        <a href="../riwayat/index.html?tab=berjalan" class="btn btn-primary btn-lg btn-block">Kembali ke Riwayat KIA</a>
+        <a href="../darurat/index.html" class="btn btn-outline btn-lg btn-block mt-btn">Hubungi Bidan / Darurat 119</a>
+      </section>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

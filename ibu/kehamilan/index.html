@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pemantauan Kehamilan Ibu — Buku KIA Digital Generasi Sehat.">
+  <title>Pemantauan Kehamilan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Hero Pregnancy Progress Card (Exact Figma Row 3 Frame 1) -->
+      <section class="card preg-hero-card stagger-1">
+        <div class="preg-hero-top">
+          <div class="preg-ring-wrap">
+            <svg viewBox="0 0 80 80" class="preg-ring-svg">
+              <circle cx="40" cy="40" r="33" class="ring-bg"/>
+              <circle cx="40" cy="40" r="33" id="preg-ring-fg" class="ring-fg"/>
+            </svg>
+            <div class="preg-ring-center">
+              <strong id="preg-ring-num">23</strong>
+              <span>Minggu</span>
+            </div>
+          </div>
+
+          <div class="preg-hero-info">
+            <span id="preg-tm-badge" class="badge badge-blue">Trimester II</span>
+            <h2 id="preg-age-full" class="preg-age-heading">23 minggu 4 hari</h2>
+            <p id="preg-hpl-text" class="preg-meta-line">HPL: 19 Maret 2027</p>
+            <p class="preg-meta-sub">Perkembangan janin setara buah jagung (&plusmn;560 gram)</p>
+          </div>
+        </div>
+
+        <div class="tm-segments">
+          <div class="tm-seg is-done">
+            <div class="tm-seg-bar"></div>
+            <span>TM I &middot; Selesai</span>
+          </div>
+          <div class="tm-seg is-current">
+            <div class="tm-seg-bar"></div>
+            <span>TM II &middot; Berjalan</span>
+          </div>
+          <div class="tm-seg">
+            <div class="tm-seg-bar"></div>
+            <span>TM III &middot; Menunggu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Vital Metric Cards (Berat Badan, Tekanan Darah, Detak Jantung) -->
+      <section class="vitals-grid stagger-1" aria-label="Tanda Vital Ibu dan Janin">
+        <div class="vital-box card">
+          <span class="vital-label">Berat Badan</span>
+          <strong id="vital-weight" class="vital-val">58.5</strong>
+          <span class="vital-unit">kg</span>
+        </div>
+        <div class="vital-box card">
+          <span class="vital-label">Tekanan Darah</span>
+          <strong id="vital-bp" class="vital-val">110/70</strong>
+          <span class="vital-unit">mmHg</span>
+        </div>
+        <div class="vital-box card">
+          <span class="vital-label">Detak Jantung</span>
+          <strong id="vital-fhr" class="vital-val">142</strong>
+          <span class="vital-unit">dpm (Janin)</span>
+        </div>
+      </section>
+
+      <!-- Konsumsi Tablet Tambah Darah (TTD) Interaktif -->
+      <section class="card ttd-tracker-card stagger-2">
+        <div class="ttd-head">
+          <div>
+            <h3 class="ttd-title">Kepatuhan Tablet Tambah Darah (TTD)</h3>
+            <p id="ttd-caption" class="ttd-sub">68 dari target minimal 90 tablet diminum</p>
+          </div>
+          <button type="button" id="btn-log-ttd" class="btn btn-outline btn-sm">+ Catat Minum</button>
+        </div>
+        <div class="progress-track">
+          <div id="ttd-progress-bar" class="progress-fill is-green"></div>
+        </div>
+      </section>
+
+      <!-- Jadwal Pemeriksaan ANC Berikutnya -->
+      <section class="card next-anc-card hover-lift stagger-2">
+        <div class="anc-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="anc-info">
+          <span class="anc-small">Jadwal Pemeriksaan ANC Berikutnya</span>
+          <strong id="next-anc-datetime">12 Des 2026 &middot; 09.00 WIB</strong>
+          <span id="next-anc-place" class="anc-place">Posyandu Melati — Dusun II</span>
+        </div>
+        <button type="button" id="btn-anc-detail" class="btn btn-outline btn-sm">Detail</button>
+      </section>
+
+      <!-- Tips Trimester Blue Card -->
+      <section class="tips-blue-card stagger-3">
+        <div class="tips-title">Tips Sehat Trimester II</div>
+        <p id="preg-tips-text">
+          Konsumsi 1 tablet tambah darah setiap malam dengan air putih atau jeruk, hindari teh/kopi 2 jam setelahnya.
+        </p>
+      </section>
+
+      <!-- Red Alert Card: Cek Tanda Bahaya Kehamilan (Exact Figma Bottom Card) -->
+      <section class="danger-cta-card stagger-4">
+        <div>
+          <strong class="danger-cta-title">Cek Tanda Bahaya Kehamilan</strong>
+          <p class="danger-cta-sub">Kenali &amp; laporkan keluhan ke Bidan Lestari lebih dini</p>
+        </div>
+        <a href="../tanda-bahaya/index.html" class="btn btn-danger btn-sm">Periksa</a>
+      </section>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <!-- Modal Detail Kunjungan ANC -->
+  <div id="modal-anc-info" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="anc-modal-title">
+    <div class="modal-dialog">
+      <h3 id="anc-modal-title" class="anc-modal-title">Detail Kunjungan ANC</h3>
+      <div id="anc-modal-body" class="anc-modal-body"></div>
+      <div class="anc-modal-foot">
+        <a href="../riwayat/index.html" class="btn btn-outline btn-sm">Lihat Riwayat ANC</a>
+        <button type="button" id="btn-close-anc-modal" class="btn btn-primary btn-sm">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

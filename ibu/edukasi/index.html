@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edukasi Kesehatan Ibu & Anak — Buku KIA Digital Generasi Sehat.">
+  <title>Edukasi Kesehatan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Search + Saved Articles Bar (Figma Row 5 Frames 1-3) -->
+      <div id="edu-search-row" class="edu-search-row">
+        <div class="edu-search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="edu-search-input" placeholder="Cari topik KIA, TTD, vaksin, MPASI..." aria-label="Cari topik KIA">
+        </div>
+        <button type="button" id="btn-open-saved" class="saved-pill-btn pressable" title="Bacaan Tersimpan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="saved-count-label">3</span>
+        </button>
+      </div>
+
+      <!-- VIEW 1: EDUKASI HOME (Categories Grid + Featured - Figma Row 5 Frame 1) -->
+      <div id="edu-view-home" class="edu-panel">
+        <button type="button" id="edu-featured-card" class="edu-hero-banner hover-lift">
+          <div>
+            <span class="edu-hero-badge">Rekomendasi Trimester II</span>
+            <h2 id="edu-hero-title">Tablet Tambah Darah (TTD/MMS) saat Trimester 1–3</h2>
+            <p class="edu-hero-sub">Ketuk untuk membaca panduan lengkap Buku KIA &rarr;</p>
+          </div>
+        </button>
+
+        <section>
+          <div class="edu-sec-head">
+            <h2 class="edu-sec-title">Perjalanan Ibu</h2>
+            <button type="button" id="btn-see-all-articles" class="edu-link-btn">Lihat semua</button>
+          </div>
+          <div id="grid-perjalanan-ibu" class="edu-cat-grid"></div>
+        </section>
+
+        <section>
+          <h2 class="edu-sec-title">Perjalanan Anak</h2>
+          <div id="grid-perjalanan-anak" class="edu-cat-grid mt-8"></div>
+          <button type="button" id="btn-cat-umum" class="edu-wide-cat hover-lift">
+            <span class="cat-icon is-blue">KIA</span>
+            <div class="wide-cat-copy">
+              <strong>Informasi Umum &amp; Administrasi KIA</strong>
+              <span>Panduan Buku KIA Digital, BPJS &amp; layanan Posyandu</span>
+            </div>
+            <span>&rsaquo;</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- VIEW 2: CATEGORY / SEARCH / SAVED LIST (Figma Rows 5 & 7) -->
+      <div id="edu-view-list" class="edu-panel is-hidden">
+        <div class="list-filter-bar">
+          <div id="edu-subfilter-pills" class="edu-chips-scroll"></div>
+          <button type="button" id="btn-back-edu-home" class="edu-link-btn">&larr; Semua Kategori</button>
+        </div>
+        <div id="edu-articles-list" class="edu-article-stack"></div>
+      </div>
+
+      <!-- VIEW 3: DETAIL ARTIKEL READER (Exact Figma Rows 6 & 8) -->
+      <article id="edu-view-detail" class="card edu-detail-card is-hidden">
+        <div class="detail-top-bar">
+          <span id="detail-cat-badge" class="badge badge-blue">Kehamilan</span>
+          <span id="detail-read-time" class="detail-meta">4 menit baca</span>
+        </div>
+
+        <h2 id="detail-title" class="detail-title">Judul Artikel</h2>
+        <p id="detail-updated" class="detail-meta">Diperbarui oleh Bidan Lestari</p>
+
+        <h3 class="detail-subhead">Mengapa penting bagi Ibu &amp; Anak?</h3>
+        <p id="detail-summary" class="detail-p"></p>
+
+        <h3 class="detail-subhead">Langkah utama yang wajib diperhatikan</h3>
+        <ol id="detail-keypoints" class="detail-steps"></ol>
+
+        <div class="detail-warn-box">
+          <strong>Tanda Perlu Konsultasi Bidan</strong>
+          <p id="detail-warning"></p>
+        </div>
+
+        <div class="detail-actions">
+          <button type="button" id="btn-toggle-bookmark" class="btn btn-outline">Simpan</button>
+          <button type="button" id="btn-toggle-read" class="btn btn-navy">Sudah Dibaca</button>
+        </div>
+
+        <button type="button" id="btn-close-detail" class="btn btn-ghost btn-sm btn-block mt-8">&larr; Kembali ke Daftar Bacaan</button>
+      </article>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

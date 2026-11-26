@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengaturan & Profil Bidan — Portal Layanan KIA Generasi Sehat.">
+  <title>Profil &amp; Pengaturan Bidan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- 4 Horizontal Settings Tabs (Exact Figma Row 3 Frame 5 & Row 5 Frames 1-2) -->
+        <div class="pg-tabs stagger-1" role="tablist">
+          <button type="button" class="pg-tab is-active" data-tab="profil">Profil &amp; Wilayah Kerja</button>
+          <button type="button" class="pg-tab" data-tab="notif">Preferensi Pengingat</button>
+          <button type="button" class="pg-tab" data-tab="keamanan">Keamanan &amp; Sesi</button>
+          <button type="button" class="pg-tab" data-tab="data">Data &amp; Sinkronisasi</button>
+        </div>
+
+        <!-- TAB 1: PROFIL & WILAYAH KERJA -->
+        <div id="pg-panel-profil" class="pg-two-col stagger-2">
+          <form id="form-bidan-profile" class="card">
+            <div class="pg-prof-head">
+              <div class="pg-prof-left">
+                <span class="avatar-circle avatar-lg">BL</span>
+                <div>
+                  <h2 id="pg-display-name" class="pg-title">Bidan Lestari Nainggolan, A.Md.Keb</h2>
+                  <p class="pg-sub">Akun Aktif: <strong>BidanKuat</strong> &bull; Bidan Koordinator KIA</p>
+                </div>
+              </div>
+              <span class="badge badge-green">STR Aktif</span>
+            </div>
+
+            <div class="pg-row-2">
+              <div class="form-group">
+                <label for="pg-name" class="form-label">Nama Lengkap &amp; Gelar</label>
+                <input type="text" id="pg-name" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="pg-nip" class="form-label">NIP Tenaga Kesehatan</label>
+                <input type="text" id="pg-nip" class="form-input" required>
+              </div>
+            </div>
+
+            <div class="pg-row-2">
+              <div class="form-group">
+                <label for="pg-str" class="form-label">Nomor STR Bidan</label>
+                <input type="text" id="pg-str" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label for="pg-phone" class="form-label">Nomor WhatsApp Siaga</label>
+                <input type="tel" id="pg-phone" class="form-input" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pg-puskesmas" class="form-label">Puskesmas Induk</label>
+              <input type="text" id="pg-puskesmas" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label for="pg-wilayah" class="form-label">Desa &amp; Posyandu Binaan</label>
+              <input type="text" id="pg-wilayah" class="form-input" required>
+            </div>
+
+            <div class="pg-foot-actions">
+              <button type="button" id="btn-pg-logout" class="btn btn-danger-outline">Keluar Akun (Logout)</button>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+            </div>
+          </form>
+
+          <aside class="pg-side-col">
+            <div class="card">
+              <h3 class="pg-title">Jadwal Layanan Posyandu Binaan</h3>
+              <p class="pg-sub">Sinkron otomatis dengan kalender pengingat Ibu</p>
+              <div class="pg-posyandu-list">
+                <div class="pg-pos-row">
+                  <div><strong>Posyandu Melati — Dusun II</strong><span>Desa Lumban Gaol &bull; Kamis, 09.00 WIB</span></div>
+                  <span class="badge badge-green">Aktif</span>
+                </div>
+                <div class="pg-pos-row">
+                  <div><strong>Posyandu Anggrek — Dusun III</strong><span>Desa Hinalang &bull; Sabtu, 09.00 WIB</span></div>
+                  <span class="badge badge-green">Aktif</span>
+                </div>
+                <div class="pg-pos-row">
+                  <div><strong>Poli KIA Puskesmas Balige</strong><span>Senin – Sabtu &bull; 08.00 – 15.00 WIB</span></div>
+                  <span class="badge badge-blue">Induk</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- TAB 2: PREFERENSI PENGINGAT (Figma Row 5 Frame 1) -->
+        <section id="pg-panel-notif" class="card pg-single-panel is-hidden">
+          <h2 class="pg-title">Preferensi Pengingat &amp; Peringatan Klinis</h2>
+          <p class="pg-sub">Atur pemberitahuan otomatis untuk jadwal Posyandu, KIPI, dan tanda bahaya</p>
+
+          <div class="pg-pref-stack">
+            <div class="pg-pref-row">
+              <div><strong>Peringatan Prioritas Laporan Tanda Bahaya Ibu</strong><span>Tampilkan lencana merah instan saat Ibu mengirim keluhan gejala</span></div>
+              <label class="switch" aria-label="Peringatan Tanda Bahaya"><input type="checkbox" checked><span class="switch-slider"></span></label>
+            </div>
+            <div class="pg-pref-row">
+              <div><strong>Pengingat H-7 &amp; H-1 Jadwal Imunisasi</strong><span>Kirim pesan WhatsApp otomatis kepada orang tua balita</span></div>
+              <label class="switch" aria-label="Pengingat Imunisasi"><input type="checkbox" id="pg-sw-h7" checked><span class="switch-slider"></span></label>
+            </div>
+            <div class="pg-pref-row">
+              <div><strong>Rekap Mingguan Cakupan Vaksin Desa</strong><span>Ringkasan setiap hari Senin pagi untuk evaluasi UCI</span></div>
+              <label class="switch" aria-label="Rekap Mingguan"><input type="checkbox" checked><span class="switch-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="pg-foot-actions">
+            <span class="pg-sub">Perubahan disimpan ke browser lokal</span>
+            <button type="button" id="btn-save-pref-tab" class="btn btn-primary">Simpan Preferensi</button>
+          </div>
+        </section>
+
+        <!-- TAB 3: KEAMANAN & SESI (Figma Row 5 Frame 2) -->
+        <section id="pg-panel-keamanan" class="card pg-single-panel is-hidden">
+          <h2 class="pg-title">Keamanan Akun &amp; Sesi Perangkat</h2>
+          <p class="pg-sub">Kelola kata sandi portal Bidan dan pantau sesi login aktif</p>
+
+          <div class="pg-pref-stack">
+            <div class="pg-pos-row">
+              <div><strong>Perangkat Saat Ini (Portal Web GitHub Pages)</strong><span>Akun: BidanKuat &bull; Status Terenkripsi Lokal</span></div>
+              <span class="badge badge-green">Sesi Aktif</span>
+            </div>
+          </div>
+
+          <form id="form-change-bidan-pwd" class="mt-16">
+            <div class="pg-row-2">
+              <div class="form-group">
+                <label for="sec-old-pwd" class="form-label">Kata Sandi Saat Ini</label>
+                <input type="password" id="sec-old-pwd" class="form-input" placeholder="Masukkan sandi saat ini" required>
+              </div>
+              <div class="form-group">
+                <label for="sec-new-pwd" class="form-label">Kata Sandi Baru</label>
+                <input type="password" id="sec-new-pwd" class="form-input" placeholder="Minimal 8 karakter" required>
+              </div>
+            </div>
+            <div class="pg-foot-actions">
+              <button type="button" id="btn-sec-logout" class="btn btn-danger-outline">Akhiri Sesi Login</button>
+              <button type="submit" class="btn btn-primary">Perbarui Kata Sandi</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 4: DATA & SINKRONISASI -->
+        <section id="pg-panel-data" class="card pg-single-panel is-hidden">
+          <h2 class="pg-title">Manajemen Data Lokal &amp; Sinkronisasi Buku KIA</h2>
+          <p class="pg-sub">Seluruh perubahan pada Portal Bidan dan Aplikasi Ibu tersimpan pada penyimpanan lokal browser (<code>localStorage</code>).</p>
+
+          <div class="pg-pref-stack">
+            <div class="pg-pos-row">
+              <div>
+                <strong>Ekspor Cadangan Database JSON</strong>
+                <span>Unduh seluruh data jadwal, pasien ibu hamil, catatan imunisasi &amp; artikel edukasi</span>
+              </div>
+              <button type="button" id="btn-export-json" class="btn btn-outline btn-sm">Unduh JSON</button>
+            </div>
+
+            <div class="pg-pos-row">
+              <div>
+                <strong>Reset Seluruh Data Demo ke Kondisi Awal</strong>
+                <span>Kembalikan jadwal, riwayat vaksin, laporan tanda bahaya &amp; artikel ke data bawaan</span>
+              </div>
+              <button type="button" id="btn-reset-db-bidan" class="btn btn-danger btn-sm">Reset Data Awal</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

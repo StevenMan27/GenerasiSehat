@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riwayat Buku KIA, Pemeriksaan Kehamilan & Imunisasi Anak — Generasi Sehat.">
+  <title>Riwayat Buku KIA — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- 3 Tabs Matching Figma Row 3 Frames 2, 3, 5 -->
+      <div class="tab-pills" role="tablist" aria-label="Status Riwayat Buku KIA">
+        <button type="button" class="tab-pill is-active" data-tab="selesai">Selesai</button>
+        <button type="button" class="tab-pill" data-tab="berjalan">Berjalan</button>
+        <button type="button" class="tab-pill" data-tab="menunggu">Menunggu</button>
+      </div>
+
+      <!-- TAB 1: SELESAI — Riwayat Buku KIA & Imunisasi Anak (Figma Row 3 Frame 3) -->
+      <div id="riw-tab-selesai" class="riw-panel">
+        <section class="card riw-block">
+          <div class="riw-head-row">
+            <h2 class="riw-sec-title">Riwayat Kehamilan (ANC Selesai)</h2>
+            <span class="badge badge-green">Terverifikasi</span>
+          </div>
+
+          <div class="tm1-done-box">
+            <div class="riw-head-row">
+              <div>
+                <strong>Trimester I (Minggu 1–12)</strong>
+                <p class="riw-muted">Seluruh kunjungan K1 &amp; K2 terpenuhi</p>
+              </div>
+              <span class="badge badge-green">100%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill is-green full-bar"></div>
+            </div>
+          </div>
+
+          <div id="anc-done-list" class="riw-stack"></div>
+
+          <a href="../profil/index.html?kia=1" class="btn btn-outline btn-block">Buka Ringkasan Buku KIA Digital</a>
+        </section>
+
+        <section class="card riw-block">
+          <div class="riw-head-row">
+            <div>
+              <h2 class="riw-sec-title">Riwayat Imunisasi Anak</h2>
+              <p class="riw-muted">Catatan dosis vaksinasi resmi Posyandu</p>
+            </div>
+            <select id="select-riw-child" class="form-select child-mini-select" aria-label="Pilih Anak">
+              <option value="c1">Nadia (18 Bln)</option>
+              <option value="c2">Juan (4 Thn)</option>
+            </select>
+          </div>
+
+          <div id="vax-history-list" class="riw-stack"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: BERJALAN — Timeline Kehamilan Aktif (Figma Row 3 Frame 2) -->
+      <div id="riw-tab-berjalan" class="riw-panel is-hidden">
+        <div id="timeline-berjalan" class="timeline-wrap"></div>
+        <a href="../tanda-bahaya/index.html" class="btn btn-primary btn-lg btn-block">Lapor Tanda Bahaya</a>
+      </div>
+
+      <!-- TAB 3: MENUNGGU — Trimester III & Persiapan Persalinan (Figma Row 3 Frame 5) -->
+      <div id="riw-tab-menunggu" class="riw-panel is-hidden">
+        <section class="card tm3-countdown-card">
+          <div class="riw-head-row">
+            <div>
+              <span class="riw-muted">Menuju Trimester III (Minggu 28–40)</span>
+              <h2 class="tm3-title">Persiapan Persalinan &amp; P4K</h2>
+            </div>
+            <span class="badge badge-amber">Menunggu</span>
+          </div>
+          <div class="countdown-row">
+            <strong id="tm3-days-left">31</strong>
+            <span>hari lagi memasuki Trimester III</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill w-58"></div>
+          </div>
+        </section>
+
+        <section class="card riw-block">
+          <div class="riw-head-row">
+            <h2 class="riw-sec-title">Jadwal ANC Trimester III</h2>
+            <span class="riw-muted">Target 3 Kunjungan</span>
+          </div>
+          <div id="tm3-anc-list" class="riw-stack"></div>
+        </section>
+
+        <section class="card riw-block">
+          <h2 class="riw-sec-title">Checklist Persiapan Persalinan (P4K)</h2>
+          <p class="riw-muted">Ketuk item yang sudah disiapkan keluarga:</p>
+          <div id="prep-checklist-box" class="prep-list"></div>
+        </section>
+
+        <a href="../tanda-bahaya/index.html" class="tm3-danger-banner hover-lift">
+          <div>
+            <strong>Kenali Tanda Bahaya Trimester III</strong>
+            <span>Ketuban pecah dini, perdarahan, gerakan janin berkurang</span>
+          </div>
+          <span>&rsaquo;</span>
+        </a>
+      </div>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

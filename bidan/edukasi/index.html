@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kelola Konten Edukasi Kesehatan KIA — Portal Bidan Generasi Sehat.">
+  <title>Kelola Konten Edukasi — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- VIEW 1: KELOLA KONTEN EDUKASI (Exact Figma Row 3 Frame 2) -->
+        <div id="edu-admin-list-view" class="edu-admin-wrap">
+          <div class="edu-top-head stagger-1">
+            <div>
+              <h2 class="edu-page-h2">Kelola Konten Edukasi KIA</h2>
+              <p class="edu-page-sub">Artikel yang dipublikasikan langsung tampil pada menu Edukasi Ibu</p>
+            </div>
+            <button type="button" id="btn-new-article" class="btn btn-navy">+ Tambah Konten</button>
+          </div>
+
+          <section class="kpi-grid-4 stagger-1">
+            <div class="kpi-card">
+              <span class="kpi-icon is-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+              <div><div class="kpi-label">Total Artikel</div><div id="ek-kpi-total" class="kpi-value">10</div><div class="kpi-sub">Semua kategori KIA</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon is-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <div><div class="kpi-label">Dipublikasikan</div><div id="ek-kpi-pub" class="kpi-value">10</div><div class="kpi-sub">Aktif di aplikasi Ibu</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon is-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+              <div><div class="kpi-label">Draft Tersimpan</div><div id="ek-kpi-draft" class="kpi-value">0</div><div class="kpi-sub">Menunggu tinjauan</div></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-icon is-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <div><div class="kpi-label">Total Pembaca Ibu</div><div id="ek-kpi-views" class="kpi-value">1.6k</div><div class="kpi-sub">Kunjungan pustaka KIA</div></div>
+            </div>
+          </section>
+
+          <div class="ek-master-detail stagger-2">
+            <section class="card">
+              <div class="ek-filter-row">
+                <input type="search" id="ek-search" class="form-input ek-search-in" placeholder="Cari judul artikel...">
+                <select id="ek-cat-filter" class="form-select ek-cat-sel" aria-label="Filter Kategori">
+                  <option value="Semua">Semua Kategori</option>
+                  <option value="Kehamilan">Kehamilan</option>
+                  <option value="Melahirkan">Melahirkan</option>
+                  <option value="Setelah Melahirkan">Setelah Melahirkan</option>
+                  <option value="Menyusui">Menyusui</option>
+                  <option value="Anak 0 - 6 Bulan">Anak 0 - 6 Bulan</option>
+                  <option value="Anak 6 - 12 Bulan">Anak 6 - 12 Bulan</option>
+                  <option value="Anak 12 - 24 Bulan">Anak 12 - 24 Bulan</option>
+                  <option value="Anak 2 - 5 Tahun">Anak 2 - 5 Tahun</option>
+                  <option value="Informasi Umum">Informasi Umum</option>
+                </select>
+              </div>
+
+              <div class="table-wrap">
+                <table class="gs-table">
+                  <thead>
+                    <tr>
+                      <th>Judul Artikel</th>
+                      <th>Kategori</th>
+                      <th>Baca</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ek-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Right Selected Article Preview Card -->
+            <aside id="ek-side-preview" class="card ek-side-card"></aside>
+          </div>
+        </div>
+
+        <!-- VIEW 2: TAMBAH / EDIT KONTEN + LIVE MOBILE PREVIEW (Exact Figma Row 3 Frames 1 & 3) -->
+        <div id="edu-admin-editor-view" class="edu-admin-wrap is-hidden">
+          <div class="edu-top-head">
+            <div>
+              <span class="ek-breadcrumb">Konten Edukasi / <strong id="editor-crumb-label">Tambah Konten</strong></span>
+              <h2 id="editor-heading" class="edu-page-h2">Tambah Konten Edukasi Baru</h2>
+            </div>
+            <button type="button" id="btn-back-to-list" class="btn btn-outline btn-sm">&larr; Kembali ke Daftar</button>
+          </div>
+
+          <div class="ek-editor-grid">
+            <form id="form-article-editor" class="card">
+              <div class="form-group">
+                <label for="ed-title" class="form-label">Judul Artikel Edukasi</label>
+                <input type="text" id="ed-title" class="form-input" placeholder="Contoh: Pentingnya Vitamin A & Imunisasi Lanjutan" required>
+              </div>
+
+              <div class="ek-3col">
+                <div class="form-group">
+                  <label for="ed-category" class="form-label">Kategori KIA</label>
+                  <select id="ed-category" class="form-select">
+                    <option value="Kehamilan">Kehamilan</option>
+                    <option value="Melahirkan">Melahirkan</option>
+                    <option value="Setelah Melahirkan">Setelah Melahirkan</option>
+                    <option value="Menyusui">Menyusui</option>
+                    <option value="Anak 0 - 6 Bulan">Anak 0 - 6 Bulan</option>
+                    <option value="Anak 6 - 12 Bulan">Anak 6 - 12 Bulan</option>
+                    <option value="Anak 12 - 24 Bulan">Anak 12 - 24 Bulan</option>
+                    <option value="Anak 2 - 5 Tahun">Anak 2 - 5 Tahun</option>
+                    <option value="Informasi Umum">Informasi Umum</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ed-tag" class="form-label">Label Topik</label>
+                  <input type="text" id="ed-tag" class="form-input" value="Panduan KIA" required>
+                </div>
+                <div class="form-group">
+                  <label for="ed-minutes" class="form-label">Durasi Baca (Mnt)</label>
+                  <input type="number" min="1" max="20" id="ed-minutes" class="form-input" value="4" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ed-summary" class="form-label">Ringkasan Utama (Mengapa Penting?)</label>
+                <textarea id="ed-summary" class="form-textarea" placeholder="Jelaskan manfaat utama topik ini dengan bahasa ramah bagi Ibu..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="ed-points" class="form-label">Langkah Praktis (1 baris = 1 poin bernomor)</label>
+                <textarea id="ed-points" class="form-textarea" placeholder="Pastikan jadwal imunisasi tercatat di Buku KIA&#10;Berikan ASI dan makanan kaya protein hewani" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="ed-warning" class="form-label">Catatan Peringatan / Kapan Harus ke Bidan</label>
+                <input type="text" id="ed-warning" class="form-input" placeholder="Segera hubungi Bidan bila terdapat keluhan berlanjut." required>
+              </div>
+
+              <div class="ek-editor-footer">
+                <div class="ek-status-group">
+                  <span class="form-label">Status Publikasi:</span>
+                  <select id="ed-status" class="form-select ek-status-sel">
+                    <option value="Dipublikasikan">Dipublikasikan (Tampil di Ibu)</option>
+                    <option value="Draft">Simpan sebagai Draft</option>
+                  </select>
+                </div>
+                <div class="ek-submit-pair">
+                  <button type="button" id="btn-cancel-editor" class="btn btn-ghost">Batal</button>
+                  <button type="submit" class="btn btn-navy">Publikasikan / Simpan</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Live Mobile Preview Panel (Exact Figma Row 3 Frame 1 Right Side) -->
+            <aside class="ek-preview-col">
+              <div class="card">
+                <h3 class="ek-prev-heading">Pratinjau Tampilan Layar Ibu</h3>
+                <div class="phone-mockup">
+                  <div class="phone-mock-head">
+                    <span>Detail Artikel</span>
+                  </div>
+                  <div class="phone-mock-body">
+                    <span id="prev-cat" class="badge badge-blue">Kehamilan</span>
+                    <h4 id="prev-title">Judul Artikel Edukasi</h4>
+                    <p id="prev-summary">Ringkasan artikel akan tampil secara langsung di sini saat Anda mengetik...</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="ek-prev-heading">Kelengkapan Standar Buku KIA</h3>
+                <ul class="ek-check-items">
+                  <li>&#10003; Bahasa komunikatif &amp; mudah dipahami Ibu</li>
+                  <li>&#10003; Mengacu pedoman Buku KIA Kemenkes RI</li>
+                  <li>&#10003; Dilengkapi tanda kapan harus ke Bidan</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL HAPUS KONTEN EDUKASI (Exact Figma Row 3 Frame 4) -->
+  <div id="modal-delete-article" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="del-art-title">
+    <div class="modal-dialog del-art-dialog">
+      <div class="del-icon-wrap">!</div>
+      <h3 id="del-art-title" class="del-title">Hapus Konten Edukasi?</h3>
+      <p class="del-sub">Artikel yang dihapus tidak akan tampil lagi pada pustaka Edukasi Kesehatan Ibu.</p>
+
+      <div id="del-art-summary-box" class="del-target-box"></div>
+
+      <label class="del-confirm-check">
+        <input type="checkbox" id="chk-confirm-del">
+        <span>Saya yakin ingin menghapus konten edukasi ini secara permanen.</span>
+      </label>
+
+      <div class="del-actions">
+        <button type="button" id="btn-cancel-del" class="btn btn-outline">Batal</button>
+        <button type="button" id="btn-confirm-del" class="btn btn-danger">Ya, Hapus Konten</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

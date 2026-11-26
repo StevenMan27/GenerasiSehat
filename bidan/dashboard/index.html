@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard Bidan Lestari — Portal Layanan KIA & Imunisasi Generasi Sehat.">
+  <title>Dashboard Bidan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- Greeting Banner (Exact Figma Row 1 Frame 1) -->
+        <section class="card greeting-bar stagger-1">
+          <div>
+            <h2 id="bidan-greet-title" class="greet-title">Selamat pagi, Bidan Lestari</h2>
+            <p class="greet-sub">UPTD Puskesmas Balige &bull; Posyandu Melati &amp; Posyandu Anggrek &bull; Ringkasan layanan KIA hari ini</p>
+          </div>
+          <div class="greet-actions">
+            <a href="../tindak-lanjut/index.html" class="btn btn-danger btn-sm">Darurat &amp; Rujukan</a>
+            <a href="../catatan-imunisasi/index.html" class="btn btn-primary btn-sm">+ Catat Imunisasi</a>
+          </div>
+        </section>
+
+        <!-- 4 KPI Cards -->
+        <section class="kpi-grid-4 stagger-1" aria-label="Indikator Utama Layanan KIA">
+          <a href="../ibu-hamil/index.html" class="kpi-card hover-lift">
+            <span class="kpi-icon is-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Ibu Hamil &amp; Anak Aktif</div>
+              <div id="kpi-total-patients" class="kpi-value">12</div>
+              <div class="kpi-sub">6 Ibu Hamil &bull; 6 Balita</div>
+            </div>
+          </a>
+
+          <a href="../jadwal-imunisasi/index.html" class="kpi-card hover-lift">
+            <span class="kpi-icon is-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Jadwal Imunisasi Aktif</div>
+              <div id="kpi-active-schedules" class="kpi-value">6</div>
+              <div class="kpi-sub">Pengingat otomatis berjalan</div>
+            </div>
+          </a>
+
+          <a href="../pengajuan-jadwal/index.html" class="kpi-card hover-lift">
+            <span class="kpi-icon is-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Pengajuan Ubah Jadwal</div>
+              <div id="kpi-pending-res" class="kpi-value">2</div>
+              <div class="kpi-sub">Menunggu persetujuan Bidan</div>
+            </div>
+          </a>
+
+          <a href="../tindak-lanjut/index.html" class="kpi-card hover-lift">
+            <span class="kpi-icon is-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Tanda Bahaya &amp; KIPI</div>
+              <div id="kpi-alerts-total" class="kpi-value">4</div>
+              <div class="kpi-sub">Perlu tindak lanjut klinis</div>
+            </div>
+          </a>
+        </section>
+
+        <!-- Main 2-Column Clinical Grid -->
+        <div class="dash-main-grid stagger-2">
+          <!-- Left Column: Priority Alerts + Today's Posyandu Agenda -->
+          <div class="dash-col">
+            <section class="card">
+              <div class="card-head-row">
+                <h3 class="card-title">Tindakan Cepat &amp; Laporan Prioritas</h3>
+                <a href="../tindak-lanjut/index.html" class="card-link">Semua Laporan &rarr;</a>
+              </div>
+              <div id="dash-priority-alerts" class="priority-stack"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head-row">
+                <h3 class="card-title">Agenda Posyandu &amp; Imunisasi Terdekat</h3>
+                <a href="../jadwal-imunisasi/index.html" class="card-link">Kelola Jadwal &rarr;</a>
+              </div>
+              <div id="dash-upcoming-agenda" class="agenda-stack"></div>
+            </section>
+          </div>
+
+          <!-- Right Column: Active Referral Stepper + Vaccine Coverage + Dark CTA -->
+          <div class="dash-col">
+            <section class="card">
+              <div class="card-head-row">
+                <h3 class="card-title">Status Rujukan Aktif</h3>
+                <span id="dash-ref-badge" class="badge badge-green">Diproses</span>
+              </div>
+              <p id="dash-ref-mother" class="ref-mother-line">Pasien: Ibu Rehani Situmorang</p>
+              <div id="dash-ref-steps" class="dash-stepper"></div>
+              <a href="../tindak-lanjut/index.html?tab=rujukan" class="btn btn-outline btn-sm btn-block">Kelola Koordinasi Rujukan</a>
+            </section>
+
+            <section class="card">
+              <div class="card-head-row">
+                <h3 class="card-title">Cakupan Vaksin Wilayah Posyandu</h3>
+                <span class="badge badge-green">Target &ge; 85%</span>
+              </div>
+              <div class="cov-list">
+                <div class="cov-item">
+                  <div class="cov-row"><span>HB-0, BCG &amp; Polio Dasar</span><strong>92%</strong></div>
+                  <div class="progress-track"><div class="progress-fill w-92"></div></div>
+                </div>
+                <div class="cov-item">
+                  <div class="cov-row"><span>DPT-HB-Hib 1–3 &amp; PCV</span><strong>86%</strong></div>
+                  <div class="progress-track"><div class="progress-fill w-86"></div></div>
+                </div>
+                <div class="cov-item">
+                  <div class="cov-row"><span>Booster 18 Bulan (DPT-4 &amp; MR-2)</span><strong id="cov-booster-label">74%</strong></div>
+                  <div class="progress-track"><div class="progress-fill w-74"></div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card dark-cta-box">
+              <div>
+                <span class="dark-cta-tag">Edukasi &amp; Analitik</span>
+                <h4>Publikasikan Panduan KIA atau Unduh Rekap Bulanan</h4>
+              </div>
+              <div class="dark-cta-btns">
+                <a href="../edukasi/index.html" class="btn btn-primary btn-sm">Kelola Edukasi</a>
+                <a href="../laporan/index.html" class="btn btn-outline btn-sm">Rekap Grafik</a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* Generasi Sehat — Bidan Rekap & Grafik Styles (bidan/laporan/style.css) */
+
+.lap-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lap-period-pills,
+.lap-export-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lap-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gs-border);
+  background-color: #FFFFFF;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text-secondary);
+}
+
+.lap-pill.is-active {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+  color: #FFFFFF;
+}
+
+.lap-charts-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1120px) {
+  .lap-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lap-card-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.lap-card-sub {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+  margin-top: 2px;
+  margin-bottom: 16px;
+}
+
+/* Horizontal Bars */
+.hbar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.hbar-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text);
+  margin-bottom: 5px;
+}
+
+/* Vertical Column Chart (Figma Row 2 Frame 7 Center Panel) */
+.lap-vbar-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.vbar-stage {
+  flex: 1;
+  min-height: 210px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px 12px 6px;
+  border-bottom: 1.5px solid var(--gs-border);
+}
+
+.vbar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.vbar-rect {
+  width: 34px;
+  border-radius: 8px 8px 3px 3px;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vbar-rect.is-green { background-color: var(--gs-success); }
+.vbar-rect.is-blue { background-color: var(--gs-primary); }
+.vbar-rect.is-navy { background-color: var(--gs-navy); }
+
+.vbar-val {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--gs-navy);
+}
+
+.vbar-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gs-text-muted);
+}
+
+/* Donut Chart */
+.donut-wrap {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  margin: 8px auto 16px;
+}
+
+.donut-svg {
+  width: 146px;
+  height: 146px;
+  transform: rotate(-90deg);
+}
+
+.donut-bg {
+  fill: none;
+  stroke: #E5ECF6;
+  stroke-width: 12;
+}
+
+.donut-fg {
+  fill: none;
+  stroke: var(--gs-success);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 40;
+  transition: stroke-dashoffset 0.55s ease;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--gs-navy);
+}
+
+.donut-center span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gs-text-muted);
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #EEF3FA;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+}
+
+.legend-row strong {
+  color: var(--gs-navy);
+}
+
+@media print {
+  .no-print,
+  .bidan-sidebar,
+  .bidan-topbar {
+    display: none !important;
+  }
+  .bidan-main-wrap {
+    margin-left: 0;
+  }
+}

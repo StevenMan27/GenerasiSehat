@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengingat Imunisasi, Ubah Jadwal & Panduan Vaksin Anak — Generasi Sehat.">
+  <title>Jadwal Imunisasi — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Sub-View Switcher Tabs (Pengingat, Ubah Jadwal, Panduan Vaksin - Figma Row 2 Frames 2-4) -->
+      <div class="tab-pills" role="tablist" aria-label="Menu Jadwal Imunisasi">
+        <button type="button" class="tab-pill is-active" data-view="main">Pengingat</button>
+        <button type="button" class="tab-pill" data-view="reschedule">Ubah Jadwal</button>
+        <button type="button" class="tab-pill" data-view="guide">Panduan Vaksin</button>
+      </div>
+
+      <!-- SUB-VIEW 1: PENGINGAT IMUNISASI (Figma Row 2 Frame 2) -->
+      <div id="jadwal-view-main" class="subview-panel">
+        <section id="priority-schedule-card" class="card priority-vax-card hover-lift"></section>
+
+        <section class="upcoming-section">
+          <div class="sec-row">
+            <h2 class="sec-heading">Jadwal Mendatang &amp; Pengajuan</h2>
+            <button type="button" id="btn-filter-toggle" class="filter-text-btn">Tampilkan Semua</button>
+          </div>
+          <div id="ibu-schedule-list" class="vax-card-list"></div>
+        </section>
+
+        <!-- Pengingat Aktif (WhatsApp & Aplikasi Switches) -->
+        <section class="card reminder-pref-card">
+          <h2 class="sec-heading">Pengingat Aktif</h2>
+          <div class="pref-switch-row">
+            <div>
+              <div class="pref-title">WhatsApp Otomatis (H-7 &amp; H-1)</div>
+              <div class="pref-sub">Kirim ke 0812-6410-3882</div>
+            </div>
+            <label class="switch" aria-label="Pengingat WhatsApp">
+              <input type="checkbox" id="sw-wa-ibu" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="pref-switch-row">
+            <div>
+              <div class="pref-title">Notifikasi Aplikasi Buku KIA</div>
+              <div class="pref-sub">Pengingat pagi pukul 07.00 WIB</div>
+            </div>
+            <label class="switch" aria-label="Notifikasi Aplikasi">
+              <input type="checkbox" id="sw-app-ibu" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-VIEW 2: UBAH JADWAL IMUNISASI (Exact Figma Row 2 Frame 3) -->
+      <div id="jadwal-view-reschedule" class="subview-panel is-hidden">
+        <form id="form-ibu-reschedule" class="card reschedule-card">
+          <div class="current-vax-box">
+            <div class="sec-row">
+              <span class="small-caps-label">Jadwal Saat Ini</span>
+              <span id="res-current-badge" class="badge badge-amber">Terjadwal</span>
+            </div>
+            <label for="res-select-schedule" class="sr-only">Pilih Jadwal Vaksin</label>
+            <select id="res-select-schedule" class="form-select res-vax-select"></select>
+            <p id="res-current-meta" class="current-vax-meta"></p>
+          </div>
+
+          <div class="picker-block">
+            <div class="sec-row">
+              <span class="form-label">Pilih Tanggal Pengganti</span>
+              <span class="month-caption">Desember 2026</span>
+            </div>
+            <div id="date-chips-grid" class="date-chips-grid"></div>
+          </div>
+
+          <div class="picker-block">
+            <span class="form-label">Pilih Jam Sesi Posyandu (WIB)</span>
+            <div id="time-chips-grid" class="time-chips-grid"></div>
+          </div>
+
+          <div class="picker-block">
+            <span class="form-label">Alasan Perubahan</span>
+            <div id="reason-chips-wrap" class="reason-chips-wrap"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="res-notes" class="form-label">Catatan untuk Bidan (Opsional)</label>
+            <textarea id="res-notes" class="form-textarea" placeholder="Contoh: Anak baru sembuh demam ringan, mohon digeser ke sesi berikutnya..."></textarea>
+          </div>
+
+          <label class="consent-check-row">
+            <input type="checkbox" id="res-consent" checked required>
+            <span>Saya memahami perubahan jadwal menunggu konfirmasi ketersediaan vaksin dari Bidan wilayah.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Kirim Pengajuan Jadwal</button>
+          <button type="button" id="btn-cancel-reschedule" class="btn btn-ghost btn-block cancel-res-btn">Batal</button>
+        </form>
+      </div>
+
+      <!-- SUB-VIEW 3: PANDUAN VAKSIN ANAK (Exact Figma Row 2 Frame 4) -->
+      <div id="jadwal-view-guide" class="subview-panel is-hidden">
+        <article class="card vax-guide-card">
+          <span class="badge badge-blue">Imunisasi Dasar &amp; Lanjutan</span>
+          <h2 class="guide-title">Manfaat Vaksin DPT-HB-Hib, PCV, Polio &amp; MR</h2>
+          <p class="guide-meta">Sumber: Buku KIA Kemenkes RI &bull; 5 menit baca</p>
+
+          <h3 class="guide-subhead">Mengapa wajib tepat jadwal?</h3>
+          <p class="guide-p">
+            Vaksin melindungi buah hati dari penyakit infeksi berat seperti difteri, pertusis (batuk rejan), tetanus, hepatitis B, radang paru (pneumonia PCV), lumpuh layu polio, serta campak-rubella sebelum antibodi anak menurun.
+          </p>
+
+          <h3 class="guide-subhead">Perawatan di rumah setelah imunisasi</h3>
+          <ol class="guide-steps">
+            <li>
+              <span class="step-num">1</span>
+              <span>Berikan ASI atau air putih lebih sering dalam 24 jam pertama setelah penyuntikan.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span>Kompres air biasa pada bekas suntikan bila tampak kemerahan atau bengkak ringan (jangan diurut atau diberi alkohol).</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span>Pakaikan baju tipis yang nyaman dan berikan obat penurun panas sesuai dosis Bidan bila suhu &ge; 38,0&deg;C.</span>
+            </li>
+          </ol>
+
+          <div class="kipi-callout">
+            <strong>Kapan harus lapor KIPI ke Bidan?</strong>
+            <p>Segera hubungi Bidan Lestari atau Puskesmas Balige bila demam &gt; 38,5&deg;C berlangsung lebih dari 48 jam, anak tampak sangat lemas, kejang, atau bengkak meluas.</p>
+          </div>
+
+          <div class="guide-action-row">
+            <button type="button" id="btn-save-guide" class="btn btn-outline">Simpan Panduan</button>
+            <button type="button" id="btn-mark-guide-read" class="btn btn-navy">Sudah Dibaca</button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

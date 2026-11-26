@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Notifikasi Ibu — Pengingat Imunisasi, Kehamilan & Laporan KIA Generasi Sehat.">
+  <title>Notifikasi Ibu — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- 4 Category Filter Tabs (Exact Figma Row 2 Frames 7-10) -->
+      <div id="notif-filter-tabs" class="tab-pills" role="tablist" aria-label="Filter Kategori Notifikasi"></div>
+
+      <div id="ibu-notif-list" class="notif-stack"></div>
+
+      <button type="button" id="btn-mark-all-ibu-read" class="mark-all-btn">
+        Tandai semua sudah dibaca
+      </button>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

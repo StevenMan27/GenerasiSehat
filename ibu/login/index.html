@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login Peran Ibu — Buku KIA Digital Generasi Sehat.">
+  <title>Masuk Ibu — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <!-- Top Header Blue -->
+    <header class="ibu-topbar">
+      <div class="ibu-topbar-row">
+        <div class="ibu-title-group">
+          <button type="button" id="btn-header-back" class="ibu-back-btn is-hidden" aria-label="Kembali">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div>
+            <h1 id="auth-header-title" class="ibu-page-title">Generasi Sehat</h1>
+            <p id="auth-header-sub" class="ibu-page-subtitle">Buku KIA Digital · Ibu &amp; Anak</p>
+          </div>
+        </div>
+        <a href="../../index.html" class="back-role-pill pressable">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Pilih Peran</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="ibu-auth-main page-enter">
+      <!-- VIEW 1: MASUK (LOGIN) -->
+      <section id="view-login" class="auth-card">
+        <div class="auth-emblem">
+          <img src="../../shared/img/logo-generasi-sehat.svg" alt="Generasi Sehat">
+        </div>
+        <h2 class="auth-card-title">Masuk</h2>
+        <p class="auth-card-desc">Gunakan akun Ibu terdaftar untuk mengakses Buku KIA Digital</p>
+
+        <div id="login-inline-error" class="auth-error-alert is-hidden" role="alert"></div>
+
+        <form id="form-ibu-login" novalidate>
+          <div class="form-group">
+            <label for="ibu-username" class="form-label">Username Ibu</label>
+            <input type="text" id="ibu-username" class="form-input" placeholder="Contoh: IbuSehat" autocomplete="username" required>
+          </div>
+
+          <div class="form-group">
+            <label for="ibu-password" class="form-label">Kata Sandi</label>
+            <div class="input-wrap">
+              <input type="password" id="ibu-password" class="form-input" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+              <button type="button" id="btn-toggle-ibu-pwd" class="input-action-btn" aria-label="Tampilkan atau sembunyikan kata sandi">
+                <svg id="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-helper-row">
+            <button type="button" id="btn-fill-demo-ibu" class="link-subtle">Isi Akun Demo</button>
+            <button type="button" id="btn-go-forgot" class="link-primary">Lupa kata sandi?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Masuk</button>
+          <button type="button" id="btn-go-register" class="btn btn-outline btn-lg btn-block auth-second-btn">Buat Akun Ibu Baru</button>
+        </form>
+
+        <div class="back-portal-wrap">
+          <a href="../../index.html" class="back-portal-link">&larr; Kembali ke Pemilihan Peran</a>
+        </div>
+      </section>
+
+      <!-- VIEW 2: LUPA KATA SANDI (OTP) -->
+      <section id="view-forgot-otp" class="auth-card is-hidden">
+        <p class="auth-card-desc auth-left">Masukkan nomor WhatsApp terdaftar Ibu dan kode OTP 4 digit untuk verifikasi.</p>
+        <form id="form-forgot-otp">
+          <div class="form-group">
+            <label for="forgot-phone" class="form-label">Nomor HP Terdaftar</label>
+            <input type="tel" id="forgot-phone" class="form-input" value="0812-6410-3882" required>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Kode OTP (Simulasi: 4 8 2 6)</span>
+            <div class="otp-grid">
+              <input type="text" maxlength="1" class="otp-box" value="4" aria-label="Digit OTP 1">
+              <input type="text" maxlength="1" class="otp-box" value="8" aria-label="Digit OTP 2">
+              <input type="text" maxlength="1" class="otp-box" value="2" aria-label="Digit OTP 3">
+              <input type="text" maxlength="1" class="otp-box" value="6" aria-label="Digit OTP 4">
+            </div>
+            <span class="otp-hint">Kirim ulang kode (00:45)</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Verifikasi Kode OTP</button>
+          <button type="button" data-back-login="true" class="btn btn-ghost btn-block auth-second-btn">Kembali ke Masuk</button>
+        </form>
+      </section>
+
+      <!-- VIEW 3: KATA SANDI BARU -->
+      <section id="view-new-pwd" class="auth-card is-hidden">
+        <div class="otp-verified-pill">&#10003; Kode OTP Sesuai · Silakan buat sandi baru</div>
+        <form id="form-new-pwd">
+          <div class="form-group">
+            <label for="new-pwd-1" class="form-label">Kata Sandi Baru</label>
+            <input type="password" id="new-pwd-1" class="form-input" placeholder="Minimal 8 karakter" required>
+          </div>
+          <div class="form-group">
+            <label for="new-pwd-2" class="form-label">Ulangi Kata Sandi Baru</label>
+            <input type="password" id="new-pwd-2" class="form-input" placeholder="Ulangi kata sandi baru" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Simpan Kata Sandi</button>
+        </form>
+      </section>
+
+      <!-- VIEW 4: BUAT AKUN IBU BARU -->
+      <section id="view-register" class="auth-card is-hidden">
+        <form id="form-register-ibu">
+          <div class="form-group">
+            <label for="reg-name" class="form-label">Nama Lengkap Ibu</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Rehani Siahaan" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-username" class="form-label">Username Login</label>
+            <input type="text" id="reg-username" class="form-input" placeholder="Contoh: IbuRehani" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-nik" class="form-label">NIK Ibu (16 Digit)</label>
+            <input type="text" id="reg-nik" maxlength="16" class="form-input" placeholder="1212015408960002" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Nomor WhatsApp</label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="0812-6410-3882" required>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Kecamatan / Desa Tempat Tinggal</span>
+            <button type="button" id="btn-pick-desa" class="picker-trigger">
+              <span id="picked-desa-label">Desa Lumban Gaol, Kec. Balige</span>
+              <span>&#9662;</span>
+            </button>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Pilih Posyandu di Wilayah Anda</span>
+            <button type="button" id="btn-pick-posyandu" class="picker-trigger">
+              <span id="picked-posyandu-label">Posyandu Melati — Dusun II</span>
+              <span>&#9662;</span>
+            </button>
+          </div>
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Buat Kata Sandi</label>
+            <input type="password" id="reg-password" class="form-input" placeholder="Minimal 6 karakter" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Lanjutkan</button>
+          <p class="switch-auth-copy">Sudah punya akun? <button type="button" data-back-login="true" class="link-primary">Masuk</button></p>
+        </form>
+      </section>
+
+      <!-- VIEW 5: VERIFIKASI AKUN & KONDISI IBU -->
+      <section id="view-reg-verify" class="auth-card is-hidden">
+        <p class="auth-card-desc auth-left">Masukkan 4 digit kode OTP dan pilih kondisi pemantauan Ibu saat ini:</p>
+        <form id="form-reg-verify">
+          <div class="form-group">
+            <span class="form-label">Kode Verifikasi OTP</span>
+            <div class="otp-grid">
+              <input type="text" maxlength="1" class="otp-box" value="7" aria-label="Digit 1">
+              <input type="text" maxlength="1" class="otp-box" value="3" aria-label="Digit 2">
+              <input type="text" maxlength="1" class="otp-box" value="1" aria-label="Digit 3">
+              <input type="text" maxlength="1" class="otp-box" value="9" aria-label="Digit 4">
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Pilih Kondisi Utama Ibu</span>
+            <label class="condition-option">
+              <input type="radio" name="ibu_cond" value="hamil_dan_anak" checked>
+              <span>Sedang Hamil &amp; Memantau Imunisasi Anak</span>
+            </label>
+            <label class="condition-option">
+              <input type="radio" name="ibu_cond" value="anak_saja">
+              <span>Ibu Memiliki Bayi/Balita (Jadwal Imunisasi)</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Daftar Sekarang</button>
+        </form>
+      </section>
+
+      <!-- VIEW 6: PENDAFTARAN BERHASIL -->
+      <section id="view-reg-success" class="auth-card is-hidden">
+        <div class="success-circle">&#10003;</div>
+        <h2 class="auth-card-title">Akun Berhasil Dibuat!</h2>
+        <p class="auth-card-desc">Selamat datang di Generasi Sehat. Buku KIA Digital Ibu kini siap terhubung dengan Bidan wilayah.</p>
+        <button type="button" id="btn-enter-after-reg" class="btn btn-primary btn-lg btn-block">Masuk ke Beranda</button>
+      </section>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL KATA SANDI SALAH (Exact Figma Row 1 Frame 2) -->
+  <div id="modal-login-error" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="err-modal-title">
+    <div class="modal-dialog error-modal-box">
+      <div class="error-icon-circle">!</div>
+      <h3 id="err-modal-title" class="error-modal-title">Kata Sandi Salah</h3>
+      <p id="err-modal-desc" class="error-modal-desc">
+        Username atau kata sandi yang dimasukkan belum tepat. Pastikan ejaan huruf besar dan kecil sesuai.
+      </p>
+      <button type="button" id="btn-err-ok" class="btn btn-primary btn-block">Oke</button>
+      <button type="button" id="btn-err-retry" class="btn btn-ghost btn-sm btn-block error-retry-btn">Coba Lagi</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET PILIH DESA / POSYANDU (Exact Figma Row 1 Frames 6-7) -->
+  <div id="sheet-picker" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-picker-title">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="sheet-picker-title">Pilih Lokasi</h3>
+        <button type="button" id="btn-close-sheet" class="link-primary">Tutup</button>
+      </div>
+      <div id="sheet-picker-list" class="sheet-option-list"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

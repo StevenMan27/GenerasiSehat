@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rekap & Grafik Layanan Imunisasi & KIA — Portal Bidan Generasi Sehat.">
+  <title>Rekap &amp; Grafik Layanan — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- Top Period Switcher & Export Action (Exact Figma Row 2 Frame 7) -->
+        <div class="lap-top-bar stagger-1 no-print">
+          <div class="lap-period-pills">
+            <button type="button" class="lap-pill is-active" data-p="bulan">Bulan Ini (Nov 2026)</button>
+            <button type="button" class="lap-pill" data-p="triwulan">Triwulan IV</button>
+            <button type="button" class="lap-pill" data-p="tahun">Tahunan 2026</button>
+          </div>
+          <div class="lap-export-btns">
+            <button type="button" id="btn-export-csv" class="btn btn-primary btn-sm">Unduh Laporan CSV</button>
+            <button type="button" id="btn-print-report" class="btn btn-outline btn-sm">Cetak Rekap</button>
+          </div>
+        </div>
+
+        <!-- 4 Dynamic Analytics KPI Cards -->
+        <section class="kpi-grid-4 stagger-1">
+          <div class="kpi-card">
+            <span class="kpi-icon is-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <div><div class="kpi-label">Cakupan Imunisasi Dasar</div><div id="lap-kpi-cov" class="kpi-value">89%</div><div class="kpi-sub">Posyandu Melati &amp; Anggrek</div></div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon is-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></span>
+            <div><div class="kpi-label">Laporan Risiko &amp; KIPI</div><div id="lap-kpi-cases" class="kpi-value">5</div><div class="kpi-sub">100% terpantau Bidan</div></div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon is-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="kpi-label">Kunjungan ANC Ibu Hamil</div><div id="lap-kpi-anc" class="kpi-value">24</div><div class="kpi-sub">K1 hingga K6 tercatat</div></div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon is-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div><div class="kpi-label">Target Desa UCI Tercapai</div><div id="lap-kpi-uci" class="kpi-value">86%</div><div class="kpi-sub">Melampaui standar 85%</div></div>
+          </div>
+        </section>
+
+        <!-- 3-Panel Visual Analytics Grid (Exact Figma Row 2 Frame 7) -->
+        <div class="lap-charts-grid stagger-2">
+          <!-- Panel 1: Horizontal Bars -->
+          <section class="card">
+            <h2 class="lap-card-title">Distribusi Indikator KIA &amp; Imunisasi</h2>
+            <p class="lap-card-sub">Persentase capaian per jenis layanan</p>
+            <div id="lap-hbar-list" class="hbar-stack"></div>
+          </section>
+
+          <!-- Panel 2: Vertical Column Chart (Green, Blue, Navy) -->
+          <section class="card lap-vbar-card">
+            <h2 class="lap-card-title">Volume Layanan Posyandu</h2>
+            <p class="lap-card-sub">Perbandingan Rujukan, Imunisasi &amp; ANC</p>
+            <div id="lap-vbar-stage" class="vbar-stage"></div>
+          </section>
+
+          <!-- Panel 3: SVG Donut Chart (86% Green Ring) -->
+          <section class="card">
+            <h2 class="lap-card-title">Kelengkapan Buku KIA Digital</h2>
+            <p class="lap-card-sub">Proporsi keluarga terpantau aktif</p>
+
+            <div class="donut-wrap">
+              <svg viewBox="0 0 120 120" class="donut-svg">
+                <circle cx="60" cy="60" r="46" class="donut-bg"/>
+                <circle cx="60" cy="60" r="46" id="lap-donut-fg" class="donut-fg"/>
+              </svg>
+              <div class="donut-center">
+                <strong id="lap-donut-pct">86%</strong>
+                <span>Aktif</span>
+              </div>
+            </div>
+
+            <div class="donut-legend">
+              <div class="legend-row"><span>Imunisasi Tepat Jadwal</span><strong id="leg-val-1">88%</strong></div>
+              <div class="legend-row"><span>Kepatuhan TTD Ibu Hamil</span><strong id="leg-val-2">84%</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

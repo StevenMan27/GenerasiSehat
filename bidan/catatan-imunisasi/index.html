@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pencatatan Layanan Imunisasi, Data Bayi & Laporan KIPI — Portal Bidan Generasi Sehat.">
+  <title>Imunisasi &amp; Laporan KIPI — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- View Switcher: Catat Layanan & KIPI (Row 1 Frame 4) vs Daftar Imunisasi Anak (Row 2 Frames 3-4) -->
+        <div class="ci-tabs stagger-1">
+          <button type="button" class="ci-tab is-active" data-mode="record">Catat Imunisasi &amp; Laporan KIPI</button>
+          <button type="button" class="ci-tab" data-mode="registry">Daftar Status Imunisasi Anak</button>
+        </div>
+
+        <!-- MODE 1: FORM PENCATATAN + PEMANTAUAN KIPI (Exact Figma Row 1 Frame 4) -->
+        <div id="ci-mode-record" class="ci-two-col stagger-2">
+          <section class="card">
+            <h2 class="ci-title">Pencatatan Layanan Imunisasi</h2>
+            <p class="ci-sub">Catat pemberian vaksin ke Buku KIA Digital anak secara langsung</p>
+
+            <form id="form-record-vaccine" class="mt-14">
+              <div class="form-group">
+                <label for="ci-child-select" class="form-label">Pilih Anak Terdaftar</label>
+                <select id="ci-child-select" class="form-select" required>
+                  <option value="c1|Nadia Situmorang|Rehani Situmorang|0812-6410-3882">Nadia Situmorang (Ibu Rehani — Akun IbuSehat)</option>
+                  <option value="c_rafa|Rafa Hutapea|Marta Panjaitan|0813-6211-8890">Rafa Hutapea (Ibu Marta Panjaitan)</option>
+                  <option value="c_clara|Clara Pardede|Sari Lumbantobing|0821-6588-1042">Clara Pardede (Ibu Sari Lumbantobing)</option>
+                  <option value="c_bima|Bima Sitorus|Desi Tampubolon|0852-7011-4432">Bima Sitorus (Ibu Desi Tampubolon)</option>
+                </select>
+              </div>
+
+              <div class="ci-row-2">
+                <div class="form-group">
+                  <label for="ci-vax-name" class="form-label">Jenis Vaksin Diberikan</label>
+                  <select id="ci-vax-name" class="form-select" required>
+                    <option value="DPT-HB-Hib 4 (Lanjutan)">DPT-HB-Hib 4 (Lanjutan)</option>
+                    <option value="PCV 3 (Pneumokokus)">PCV 3 (Pneumokokus)</option>
+                    <option value="Campak-MR 2 (Booster)">Campak-MR 2 (Booster)</option>
+                    <option value="BCG & Polio Tetes 1">BCG &amp; Polio Tetes 1</option>
+                    <option value="DPT-HB-Hib 2, Polio 3 & PCV 2">DPT-HB-Hib 2, Polio 3 &amp; PCV 2</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ci-batch" class="form-label">Nomor Batch Vaksin</label>
+                  <input type="text" id="ci-batch" class="form-input" value="BIO-2611K" required>
+                </div>
+              </div>
+
+              <div class="ci-row-2">
+                <div class="form-group">
+                  <label for="ci-weight" class="form-label">Berat Badan Anak (kg)</label>
+                  <input type="number" step="0.1" id="ci-weight" class="form-input" value="10.6" required>
+                </div>
+                <div class="form-group">
+                  <label for="ci-temp" class="form-label">Suhu Tubuh (&deg;C)</label>
+                  <input type="number" step="0.1" id="ci-temp" class="form-input" value="36.7" required>
+                </div>
+              </div>
+
+              <label class="ci-kipi-check">
+                <input type="checkbox" id="ci-has-kipi">
+                <span>Terdapat keluhan / gejala KIPI pasca penyuntikan</span>
+              </label>
+
+              <div id="ci-kipi-extra" class="form-group is-hidden">
+                <label for="ci-kipi-desc" class="form-label">Deskripsi Gejala KIPI &amp; Penanganan Awal</label>
+                <textarea id="ci-kipi-desc" class="form-textarea" placeholder="Contoh: Demam 38,4°C, diberikan edukasi kompres hangat & parasetamol sirup..."></textarea>
+              </div>
+
+              <div class="ci-btn-row">
+                <button type="submit" class="btn btn-primary">Simpan Catatan Imunisasi</button>
+                <button type="reset" class="btn btn-outline">Reset Form</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="ci-kipi-head">
+              <div>
+                <h2 class="ci-title">Daftar Pemantauan KIPI</h2>
+                <p class="ci-sub">Kejadian Ikutan Pasca Imunisasi wilayah kerja</p>
+              </div>
+              <div class="ci-mini-pills">
+                <button type="button" class="ci-mini-pill is-active" data-kf="Semua">Semua</button>
+                <button type="button" class="ci-mini-pill" data-kf="Aktif">Perlu Tindakan</button>
+              </div>
+            </div>
+
+            <div id="ci-kipi-list" class="kipi-stack"></div>
+          </section>
+        </div>
+
+        <!-- MODE 2: DAFTAR STATUS IMUNISASI ANAK (Exact Figma Row 2 Frames 3-4) -->
+        <div id="ci-mode-registry" class="card is-hidden">
+          <div class="ci-reg-head">
+            <div>
+              <h2 class="ci-title">Daftar Kelengkapan Imunisasi Bayi &amp; Balita</h2>
+              <p class="ci-sub">Pantau anak dengan imunisasi lengkap maupun yang belum lengkap</p>
+            </div>
+            <div class="ci-mini-pills" id="ci-reg-pills">
+              <button type="button" class="ci-mini-pill is-active" data-rf="Semua">Semua Anak</button>
+              <button type="button" class="ci-mini-pill" data-rf="Lengkap">Sudah Lengkap</button>
+              <button type="button" class="ci-mini-pill" data-rf="Belum">Belum Lengkap / Terlambat</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="gs-table">
+              <thead>
+                <tr>
+                  <th>Nama Anak</th>
+                  <th>Nama Ibu</th>
+                  <th>Usia</th>
+                  <th>Progres Dosis</th>
+                  <th>Vaksin Terakhir</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ci-reg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

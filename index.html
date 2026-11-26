@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generasi Sehat — Sistem Pemantauan Jadwal Imunisasi Ibu & Anak serta Buku KIA Digital Posyandu & Puskesmas.">
+  <title>Generasi Sehat — Sistem Jadwal Imunisasi Ibu &amp; Anak</title>
+  <link rel="icon" type="image/svg+xml" href="./shared/img/favicon.svg">
+  <link rel="stylesheet" href="./shared/css/tokens.css">
+  <link rel="stylesheet" href="./shared/css/animations.css">
+  <link rel="stylesheet" href="./shared/css/components.css">
+  <link rel="stylesheet" href="./gateway.css">
+</head>
+<body>
+  <div class="gateway-top-accent" aria-hidden="true"></div>
+
+  <div class="gateway-wrapper">
+    <header class="gateway-header page-enter">
+      <div class="gateway-brand-bar">
+        <div class="gateway-brand">
+          <img src="./shared/img/logo-generasi-sehat.svg" alt="Logo Generasi Sehat" class="gateway-logo">
+          <div>
+            <span class="gateway-brand-kicker">Sistem Informasi KIA &amp; Posyandu Digital</span>
+            <h1 class="gateway-title">Generasi Sehat</h1>
+          </div>
+        </div>
+        <button type="button" id="btn-open-demo-info" class="btn btn-outline btn-sm pressable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Info Akun Demo</span>
+        </button>
+      </div>
+
+      <p class="gateway-subtitle">
+        Layanan terpadu pemantauan jadwal imunisasi buah hati, riwayat vaksinasi, pemeriksaan kehamilan Buku KIA, dan koordinasi cepat antara Ibu dan Bidan.
+      </p>
+
+      <div id="active-session-banner" class="session-banner is-hidden" role="status">
+        <div class="session-banner-text">
+          <span class="badge badge-green">Sesi Aktif</span>
+          <span id="active-session-label">Anda masih masuk di perangkat ini.</span>
+        </div>
+        <div class="session-banner-actions">
+          <a id="btn-continue-session" href="./ibu/dashboard/index.html" class="btn btn-primary btn-sm">Lanjutkan</a>
+          <button type="button" id="btn-clear-session" class="btn btn-ghost btn-sm">Keluar Sesi</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="gateway-main" aria-label="Pemilihan Peran Pengguna">
+      <div class="role-grid">
+        <!-- Kartu Peran Ibu -->
+        <article class="role-card role-card-ibu hover-lift stagger-1" data-target="./ibu/login/index.html">
+          <div class="role-card-top">
+            <span class="badge badge-blue"> Buku KIA Mobile</span>
+            <span class="role-viewport-tag">Tampilan Ibu</span>
+          </div>
+
+          <div class="role-illustration-wrap">
+            <img src="./shared/img/role-ibu.svg" alt="Ilustrasi Peran Ibu dan Buah Hati" class="role-illustration">
+          </div>
+
+          <div class="role-card-body">
+            <h2 class="role-title">Masuk sebagai Ibu</h2>
+            <p class="role-desc">
+              Pantau jadwal imunisasi buah hati, riwayat vaksin, dan pengingat kesehatan
+            </p>
+
+            <ul class="role-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pengingat jadwal imunisasi &amp; pengajuan ubah jadwal Posyandu</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Pemantauan kehamilan Trimester I–III, cek tanda bahaya &amp; darurat 119</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Riwayat Buku KIA digital &amp; edukasi kesehatan sesuai usia anak</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="role-card-footer">
+            <a href="./ibu/login/index.html" id="btn-role-ibu" class="btn btn-primary btn-lg btn-block">
+              <span>Pilih Peran Ibu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Kartu Peran Bidan -->
+        <article class="role-card role-card-bidan hover-lift stagger-2" data-target="./bidan/login/index.html">
+          <div class="role-card-top">
+            <span class="badge badge-navy">Portal Tenaga Medis</span>
+            <span class="role-viewport-tag">Tampilan Bidan</span>
+          </div>
+
+          <div class="role-illustration-wrap">
+            <img src="./shared/img/role-bidan.svg" alt="Ilustrasi Peran Bidan dan Layanan Klinik" class="role-illustration">
+          </div>
+
+          <div class="role-card-body">
+            <h2 class="role-title">Masuk sebagai Bidan</h2>
+            <p class="role-desc">
+              Kelola data pasien, pencatatan layanan imunisasi, dan jadwal posyandu/klinik
+            </p>
+
+            <ul class="role-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Persetujuan ubah jadwal imunisasi, pencatatan vaksin &amp; pemantauan KIPI</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Data ibu hamil (ANC), tindak lanjut tanda bahaya &amp; rujukan darurat</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Manajemen artikel edukasi KIA &amp; rekap grafik cakupan layanan desa</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="role-card-footer">
+            <a href="./bidan/login/index.html" id="btn-role-bidan" class="btn btn-navy btn-lg btn-block">
+              <span>Pilih Peran Bidan</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <section class="sync-info-strip stagger-3" aria-label="Informasi Sinkronisasi Data">
+        <div class="sync-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </div>
+        <div class="sync-info-copy">
+          <strong>Sinkronisasi Dua Arah Otomatis:</strong>
+          Perubahan jadwal, pencatatan vaksinasi, laporan tanda bahaya, status rujukan, maupun artikel edukasi tersinkronisasi langsung antara akun <strong>Ibu</strong> dan <strong>Bidan</strong> pada browser ini.
+        </div>
+        <button type="button" id="btn-reset-demo-home" class="btn btn-outline btn-sm">Reset Data Awal</button>
+      </section>
+    </main>
+
+    <footer class="gs-creator-footer gateway-footer">
+      <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+    </footer>
+  </div>
+
+  <!-- Modal Informasi Kredensial Demo -->
+  <div id="demo-info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-dialog">
+      <div class="demo-modal-header">
+        <h2 id="demo-modal-title">Kredensial Akun Demo</h2>
+        <button type="button" id="btn-close-demo-info" class="ibu-back-btn modal-close-lite" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="demo-modal-sub">Gunakan akun resmi berikut (peka huruf besar/kecil) untuk menguji alur Ibu dan Bidan:</p>
+
+      <div class="cred-box">
+        <div class="cred-box-head">
+          <span class="badge badge-blue">Peran Ibu (Mobile View)</span>
+          <a href="./ibu/login/index.html" class="cred-go-link">Buka Login &rarr;</a>
+        </div>
+        <div class="cred-row"><span>Username</span><code>IbuSehat</code></div>
+        <div class="cred-row"><span>Password</span><code>ibu@sehat.2026</code></div>
+      </div>
+
+      <div class="cred-box">
+        <div class="cred-box-head">
+          <span class="badge badge-navy">Peran Bidan (Desktop View)</span>
+          <a href="./bidan/login/index.html" class="cred-go-link">Buka Login &rarr;</a>
+        </div>
+        <div class="cred-row"><span>Username</span><code>BidanKuat</code></div>
+        <div class="cred-row"><span>Password</span><code>bidan@kuat.2026</code></div>
+      </div>
+
+      <button type="button" id="btn-ok-demo-info" class="btn btn-primary btn-block">Mengerti</button>
+    </div>
+  </div>
+
+  <script src="./shared/js/store.js"></script>
+  <script src="./shared/js/auth.js"></script>
+  <script src="./gateway.js"></script>
+</body>
+</html>

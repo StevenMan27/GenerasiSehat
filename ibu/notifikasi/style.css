@@ -1,0 +1,89 @@
+/* Generasi Sehat — Ibu Notifikasi Styles (ibu/notifikasi/style.css) */
+
+.notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notif-card {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--gs-border);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+  position: relative;
+}
+
+.notif-card.is-unread {
+  background-color: #F2F7FF;
+  border-color: var(--gs-primary-border);
+}
+
+.notif-type-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.notif-type-icon.is-success { background-color: var(--gs-success-bg); color: var(--gs-success); }
+.notif-type-icon.is-warning { background-color: var(--gs-warning-bg); color: var(--gs-warning); }
+.notif-type-icon.is-danger { background-color: var(--gs-danger-bg); color: var(--gs-danger); }
+.notif-type-icon.is-info { background-color: var(--gs-primary-soft); color: var(--gs-primary); }
+
+.notif-body-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-title {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--gs-text);
+  line-height: 1.35;
+}
+
+.notif-desc {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.notif-time {
+  display: block;
+  font-size: 10.5px;
+  color: var(--gs-text-muted);
+  margin-top: 5px;
+}
+
+.unread-blue-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gs-primary);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.mark-all-btn {
+  align-self: center;
+  padding: 8px 14px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-primary);
+}
+
+.mark-all-btn:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,201 @@
+/* Generasi Sehat — Bidan Tindak Lanjut & Rujukan Styles (bidan/tindak-lanjut/style.css) */
+
+.tl-top-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tl-tab {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gs-border);
+  background-color: #FFFFFF;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text-secondary);
+}
+
+.tl-tab.is-active {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+  color: #FFFFFF;
+}
+
+.tl-split {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tl-split.is-hidden {
+  display: none;
+}
+
+#tl-panel-rujukan.tl-split {
+  grid-template-columns: 1.3fr 1fr;
+}
+
+@media (max-width: 1060px) {
+  .tl-split,
+  #tl-panel-rujukan.tl-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.tl-sub {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+  margin-top: 2px;
+}
+
+.tl-list-stack {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tl-rep-item {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gs-border);
+  background-color: #FFFFFF;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tl-rep-item.is-selected {
+  border-color: var(--gs-danger);
+  background-color: var(--gs-danger-soft);
+}
+
+.tl-rep-name {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.tl-rep-meta {
+  font-size: 11.5px;
+  color: var(--gs-text-secondary);
+  margin-top: 2px;
+}
+
+.tl-symp-box {
+  margin: 14px 0;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--gs-danger-soft);
+  border: 1px solid var(--gs-danger-border);
+}
+
+.tl-symp-box strong {
+  display: block;
+  font-size: var(--text-xs);
+  color: #991B1B;
+  margin-bottom: 6px;
+}
+
+.tl-symp-box ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.tl-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Referral Tab */
+.ref-patient-box {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--gs-primary-soft);
+  border: 1px solid var(--gs-primary-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ref-patient-box strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--gs-navy);
+}
+
+.ref-stage-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stage-btn {
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--gs-border);
+  background-color: var(--gs-surface-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text-secondary);
+}
+
+.stage-btn.is-active {
+  background-color: var(--gs-success);
+  border-color: var(--gs-success);
+  color: #FFFFFF;
+}
+
+.tl-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .tl-2col,
+  .ref-stage-selector {
+    grid-template-columns: 1fr;
+  }
+}
+
+.baksokuda-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.baksokuda-list li {
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gs-surface-muted);
+  border: 1px solid var(--gs-border);
+  font-size: var(--text-xs);
+  color: var(--gs-text-secondary);
+  line-height: 1.45;
+}
+
+.baksokuda-list strong {
+  color: var(--gs-navy);
+}

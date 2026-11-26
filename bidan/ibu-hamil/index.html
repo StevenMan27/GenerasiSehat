@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pemantauan Ibu Hamil & Pemeriksaan ANC — Portal Bidan Generasi Sehat.">
+  <title>Pemantauan Ibu Hamil — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- 4 KPI Cards (Exact Figma Row 2 Frame 1) -->
+        <section class="kpi-grid-4 stagger-1">
+          <div class="kpi-card">
+            <span class="kpi-icon is-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Total Ibu Hamil</div>
+              <div id="ih-kpi-total" class="kpi-value">6</div>
+              <div class="kpi-sub">Wilayah binaan aktif</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon is-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Kondisi Normal</div>
+              <div id="ih-kpi-normal" class="kpi-value">3</div>
+              <div class="kpi-sub">Rutin kontrol sesuai jadwal</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon is-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Pemantauan Khusus</div>
+              <div id="ih-kpi-watch" class="kpi-value">2</div>
+              <div class="kpi-sub">Evaluasi Hb / tekanan darah</div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-icon is-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </span>
+            <div>
+              <div class="kpi-label">Risiko Tinggi</div>
+              <div id="ih-kpi-high" class="kpi-value">1</div>
+              <div class="kpi-sub">Prioritas rujukan / PONED</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Master-Detail Clinical ANC Workspace (Figma Row 2 Frames 1 & 2) -->
+        <div class="ih-main-grid stagger-2">
+          <!-- Left: Pregnant Mothers Table -->
+          <section class="card">
+            <div class="ih-head">
+              <div>
+                <h2 class="ih-title">Daftar Ibu Hamil Wilayah Kerja</h2>
+                <p class="ih-sub">Klik baris pasien untuk mencatat pemeriksaan ANC &amp; melihat grafik berat badan</p>
+              </div>
+              <button type="button" id="btn-open-add-mother" class="btn btn-primary btn-sm">+ Tambah Pasien</button>
+            </div>
+
+            <div class="ih-filter-bar">
+              <div class="ih-tm-pills" id="ih-tm-pills">
+                <button type="button" class="ih-pill is-active" data-tm="0">Semua</button>
+                <button type="button" class="ih-pill" data-tm="1">TM I</button>
+                <button type="button" class="ih-pill" data-tm="2">TM II</button>
+                <button type="button" class="ih-pill" data-tm="3">TM III</button>
+              </div>
+              <input type="search" id="ih-search" class="form-input ih-search-in" placeholder="Cari nama Ibu / desa...">
+            </div>
+
+            <div class="table-wrap">
+              <table class="gs-table">
+                <thead>
+                  <tr>
+                    <th>Nama Ibu &amp; Desa</th>
+                    <th>Trimester</th>
+                    <th>Usia</th>
+                    <th>TD &amp; Hb</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ih-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right: Detail & Input ANC Panel (Exact Figma Row 2 Frame 2) -->
+          <section class="card ih-anc-panel">
+            <div id="ih-selected-header" class="ih-sel-header"></div>
+
+            <div class="ih-detail-tabs">
+              <button type="button" class="ih-dtab is-active" data-dtab="anc">Catat ANC Baru</button>
+              <button type="button" class="ih-dtab" data-dtab="chart">Grafik &amp; Riwayat</button>
+            </div>
+
+            <!-- Sub-Tab A: Input Pemeriksaan ANC -->
+            <form id="form-record-anc" class="ih-subpanel">
+              <div class="ih-2col">
+                <div class="form-group">
+                  <label for="anc-weeks" class="form-label">Usia Kehamilan (Minggu)</label>
+                  <input type="number" min="4" max="42" id="anc-weeks" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="anc-weight" class="form-label">Berat Badan (kg)</label>
+                  <input type="number" step="0.1" id="anc-weight" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="ih-2col">
+                <div class="form-group">
+                  <label for="anc-bp" class="form-label">Tekanan Darah (mmHg)</label>
+                  <input type="text" id="anc-bp" class="form-input" placeholder="110/70" required>
+                </div>
+                <div class="form-group">
+                  <label for="anc-fhr" class="form-label">Detak Jantung Janin (dpm)</label>
+                  <input type="number" id="anc-fhr" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="ih-2col">
+                <div class="form-group">
+                  <label for="anc-hb" class="form-label">Kadar Hb (g/dL)</label>
+                  <input type="text" id="anc-hb" class="form-input" placeholder="11.8" required>
+                </div>
+                <div class="form-group">
+                  <label for="anc-risk" class="form-label">Status Pemantauan Risiko</label>
+                  <select id="anc-risk" class="form-select">
+                    <option value="Normal">Normal</option>
+                    <option value="Pantau">Pantau Khusus</option>
+                    <option value="Risiko Tinggi">Risiko Tinggi</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="anc-notes" class="form-label">Catatan Pemeriksaan &amp; Edukasi Bidan</label>
+                <textarea id="anc-notes" class="form-textarea" placeholder="Catat hasil palpasi, pemberian TTD, dan jadwal kontrol berikutnya..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Simpan Pemeriksaan ANC</button>
+            </form>
+
+            <!-- Sub-Tab B: Weight SVG Chart & Notes -->
+            <div id="panel-anc-chart" class="ih-subpanel is-hidden">
+              <div class="chart-box">
+                <span class="chart-caption">Grafik Kenaikan Berat Badan Ibu (kg)</span>
+                <div id="ih-svg-chart-wrap" class="svg-chart-wrap"></div>
+              </div>
+              <div id="ih-clinical-summary" class="clinical-note-box"></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Ibu Hamil Baru -->
+  <div id="modal-add-mother" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-m-title">
+    <div class="modal-dialog">
+      <h3 id="add-m-title" class="ih-title">Registrasi Ibu Hamil Baru</h3>
+      <form id="form-add-mother" class="mt-12">
+        <div class="form-group">
+          <label for="new-m-name" class="form-label">Nama Lengkap Ibu</label>
+          <input type="text" id="new-m-name" class="form-input" placeholder="Contoh: Tiurma Sinaga" required>
+        </div>
+        <div class="ih-2col">
+          <div class="form-group">
+            <label for="new-m-age" class="form-label">Usia Ibu (Tahun)</label>
+            <input type="number" id="new-m-age" class="form-input" value="28" required>
+          </div>
+          <div class="form-group">
+            <label for="new-m-weeks" class="form-label">Usia Kehamilan (Minggu)</label>
+            <input type="number" id="new-m-weeks" class="form-input" value="14" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-m-desa" class="form-label">Desa / Posyandu</label>
+          <input type="text" id="new-m-desa" class="form-input" value="Desa Lumban Gaol" required>
+        </div>
+        <div class="ih-modal-foot">
+          <button type="button" id="btn-cancel-add-m" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pasien</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

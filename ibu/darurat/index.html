@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bantuan Darurat 119 & Koordinasi Rujukan Bidan — Generasi Sehat.">
+  <title>Bantuan Darurat — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-ibu-body">
+  <div class="mobile-shell">
+    <header id="ibu-header" class="ibu-topbar"></header>
+
+    <main class="ibu-content page-enter">
+      <!-- Red Emergency Call 119 Button (Exact Figma Row 3 Frame 6) -->
+      <button type="button" id="btn-call-119" class="sos-red-banner hover-lift pulse-danger stagger-1">
+        <span class="sos-phone-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        <div class="sos-copy">
+          <strong>Hubungi 119</strong>
+          <span>Layanan Ambulans &amp; Gawat Darurat Medis 24 Jam</span>
+        </div>
+        <span class="sos-arrow">&rsaquo;</span>
+      </button>
+
+      <!-- Bidan Lestari Quick Contact Card -->
+      <section class="card midwife-contact-card stagger-1">
+        <div class="midwife-row">
+          <span class="avatar-circle">BL</span>
+          <div class="midwife-meta">
+            <strong id="darurat-bidan-name">Bidan Lestari Nainggolan</strong>
+            <span id="darurat-bidan-sub">Bidan Desa &bull; Siaga KIA &bull; 0813-7520-9144</span>
+          </div>
+        </div>
+        <div class="midwife-btns">
+          <button type="button" id="btn-call-bidan" class="btn btn-outline btn-sm">Telepon</button>
+          <button type="button" id="btn-wa-bidan" class="btn btn-primary btn-sm">WhatsApp Darurat</button>
+        </div>
+      </section>
+
+      <!-- Live Referral Status Stepper (Synced with Bidan Tindak Lanjut) -->
+      <section class="card referral-track-card stagger-2">
+        <div class="ref-head">
+          <div>
+            <h2 class="ref-title">Status Rujukan KIA</h2>
+            <p id="ref-updated-text" class="ref-sub">Diperbarui oleh Bidan Lestari</p>
+          </div>
+          <span id="ref-stage-badge" class="badge badge-green">Diproses</span>
+        </div>
+
+        <div id="ref-stepper" class="ref-stepper"></div>
+        <p id="ref-note-text" class="ref-note"></p>
+      </section>
+
+      <!-- Nearby Health Facilities -->
+      <section class="faskes-section stagger-3">
+        <h2 class="faskes-heading">Fasilitas Kesehatan Terdekat</h2>
+
+        <div class="card faskes-item">
+          <div class="faskes-left">
+            <span class="faskes-icon is-blue">PKM</span>
+            <div>
+              <strong id="faskes-primary-name">Puskesmas Balige</strong>
+              <span>2,1 km &bull; &plusmn;7 menit berkendara &bull; PONED</span>
+            </div>
+          </div>
+          <button type="button" data-faskes="Puskesmas Balige" class="badge badge-blue btn-faskes-route">Rujukan</button>
+        </div>
+
+        <div class="card faskes-item">
+          <div class="faskes-left">
+            <span class="faskes-icon is-red">RS</span>
+            <div>
+              <strong id="faskes-rs-name">RS HKBP Balige</strong>
+              <span>4,3 km &bull; IGD Maternal &amp; Neonatal 24 Jam</span>
+            </div>
+          </div>
+          <button type="button" data-faskes="RS HKBP Balige" class="badge badge-red btn-faskes-route">IGD 24J</button>
+        </div>
+      </section>
+
+      <!-- Bawa Saat Berangkat Info Card -->
+      <section class="bring-box stagger-4">
+        <strong>Bawa Saat Berangkat ke Fasilitas Kesehatan</strong>
+        <p>Buku KIA / Ringkasan Digital, KTP &amp; KK, Kartu BPJS Kesehatan, serta perlengkapan pakaian ibu &amp; bayi.</p>
+      </section>
+
+      <footer class="gs-creator-footer">
+        <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+      </footer>
+    </main>
+
+    <nav id="ibu-bottom-nav" class="ibu-bottom-nav" aria-label="Navigasi Bawah Ibu"></nav>
+  </div>
+
+  <!-- Modal Simulasi Panggilan Darurat -->
+  <div id="modal-sos-call" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+    <div class="modal-dialog sos-dialog">
+      <div class="sos-modal-badge">SIAGA DARURAT KIA</div>
+      <h3 id="sos-modal-title" class="sos-modal-title">Menghubungi Layanan 119</h3>
+      <p id="sos-modal-desc" class="sos-modal-desc"></p>
+      <button type="button" id="btn-send-sos-ping" class="btn btn-danger btn-block">Kirim Sinyal Darurat ke Bidan</button>
+      <button type="button" id="btn-close-sos-modal" class="btn btn-ghost btn-sm btn-block mt-6">Tutup</button>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

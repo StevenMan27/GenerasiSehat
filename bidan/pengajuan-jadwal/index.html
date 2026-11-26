@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Persetujuan Ubah Jadwal Imunisasi — Portal Bidan Generasi Sehat.">
+  <title>Pengajuan Ubah Jadwal — Generasi Sehat</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/img/favicon.svg">
+  <link rel="stylesheet" href="../../shared/css/tokens.css">
+  <link rel="stylesheet" href="../../shared/css/animations.css">
+  <link rel="stylesheet" href="../../shared/css/components.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="role-bidan-body">
+  <div class="bidan-top-strip"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="bidan-shell">
+    <aside id="bidan-sidebar" class="bidan-sidebar"></aside>
+
+    <div class="bidan-main-wrap">
+      <header id="bidan-topbar" class="bidan-topbar"></header>
+
+      <main class="bidan-content page-enter">
+        <!-- Status Filter Bar -->
+        <div class="pj-top-tabs stagger-1" id="pj-status-tabs">
+          <button type="button" class="pj-tab is-active" data-st="Menunggu">Menunggu Persetujuan</button>
+          <button type="button" class="pj-tab" data-st="Disetujui">Disetujui</button>
+          <button type="button" class="pj-tab" data-st="Ditolak">Ditolak</button>
+          <button type="button" class="pj-tab" data-st="Semua">Semua Riwayat</button>
+        </div>
+
+        <!-- Master-Detail Layout (Exact Figma Row 1 Frame 3) -->
+        <div class="pj-master-detail stagger-2">
+          <section class="card pj-list-panel">
+            <h2 class="pj-panel-title">Daftar Pengajuan Ibu</h2>
+            <div id="pj-request-list" class="pj-req-stack"></div>
+          </section>
+
+          <section id="pj-detail-panel" class="card pj-detail-panel"></section>
+        </div>
+
+        <footer class="gs-creator-footer">
+          <span>Ch M.  |  031  |  TRPL  |  IT DEL</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../shared/js/store.js"></script>
+  <script src="../../shared/js/auth.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

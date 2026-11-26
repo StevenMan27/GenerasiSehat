@@ -1,0 +1,140 @@
+/* Generasi Sehat — Bidan Profil & Pengaturan Styles (bidan/pengaturan/style.css) */
+
+.pg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pg-tab {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gs-border);
+  background-color: #FFFFFF;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gs-text-secondary);
+}
+
+.pg-tab.is-active {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+  color: #FFFFFF;
+}
+
+.pg-two-col {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.pg-two-col.is-hidden,
+.pg-single-panel.is-hidden {
+  display: none;
+}
+
+.pg-single-panel {
+  max-width: 860px;
+}
+
+@media (max-width: 1060px) {
+  .pg-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pg-prof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #EEF3FA;
+}
+
+.pg-prof-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.avatar-lg {
+  width: 50px;
+  height: 50px;
+  font-size: 1rem;
+}
+
+.pg-title {
+  font-size: var(--text-md);
+  font-weight: 800;
+  color: var(--gs-text);
+}
+
+.pg-sub {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+  margin-top: 2px;
+}
+
+.pg-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .pg-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pg-foot-actions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #EEF3FA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pg-posyandu-list,
+.pg-pref-stack {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pg-pos-row,
+.pg-pref-row {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--gs-surface-muted);
+  border: 1px solid var(--gs-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pg-pos-row strong,
+.pg-pref-row strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--gs-text);
+}
+
+.pg-pos-row span,
+.pg-pref-row span {
+  font-size: 11.5px;
+  color: var(--gs-text-muted);
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
