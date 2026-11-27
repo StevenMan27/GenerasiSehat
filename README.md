@@ -1,5 +1,10 @@
 # Generasi Sehat — Sistem Jadwal Imunisasi Ibu & Anak (Buku KIA Digital)
 
+> ### 🌐 Akses Langsung Website (Live GitHub Pages)
+> - **Portal Utama (Pilih Peran):** **[https://stevenman27.github.io/GenerasiSehat/](https://stevenman27.github.io/GenerasiSehat/)**
+> - **Login Peran Ibu (Mobile):** [https://stevenman27.github.io/GenerasiSehat/ibu/login/index.html](https://stevenman27.github.io/GenerasiSehat/ibu/login/index.html)
+> - **Login Peran Bidan (Desktop):** [https://stevenman27.github.io/GenerasiSehat/bidan/login/index.html](https://stevenman27.github.io/GenerasiSehat/bidan/login/index.html)
+
 Aplikasi web statis interaktif berbasis arsitektur **Feature-Based Modular** yang mengonversi rancangan UI/UX Figma **Generasi Sehat** menjadi sistem pemantauan jadwal imunisasi anak, pemeriksaan kehamilan (ANC), pelaporan tanda bahaya, dan koordinasi rujukan antara **Peran Ibu (Mobile-First)** dan **Peran Bidan (Desktop-First)**.
 
 Dirancang **100% Native GitHub Pages Compatible** menggunakan HTML5 semantik, CSS3 modern (design tokens & micro-animations 60fps), serta Vanilla JavaScript ES6+ dengan sinkronisasi dua arah melalui `localStorage` tanpa server backend maupun proses build/compile.
@@ -8,10 +13,10 @@ Dirancang **100% Native GitHub Pages Compatible** menggunakan HTML5 semantik, CS
 
 ## Kredensial Login Demo (Case-Sensitive)
 
-| Peran | Halaman Login | Username | Password | Tampilan Utama |
+| Peran | Link Halaman Login | Username | Password | Tampilan Utama |
 | :--- | :--- | :--- | :--- | :--- |
-| **Peran Ibu** | `./ibu/login/index.html` | `IbuSehat` | `ibu@sehat.2026` | Mobile Viewport (`max-width: 430px`) |
-| **Peran Bidan** | `./bidan/login/index.html` | `BidanKuat` | `bidan@kuat.2026` | Desktop Clinical Portal (`1024px–1440px+`) |
+| **Peran Ibu** | [Buka Login Ibu](https://stevenman27.github.io/GenerasiSehat/ibu/login/index.html) (`./ibu/login/`) | `IbuSehat` | `ibu@sehat.2026` | Mobile Viewport (`max-width: 430px`) |
+| **Peran Bidan** | [Buka Login Bidan](https://stevenman27.github.io/GenerasiSehat/bidan/login/index.html) (`./bidan/login/`) | `BidanKuat` | `bidan@kuat.2026` | Desktop Clinical Portal (`1024px–1440px+`) |
 
 ---
 
