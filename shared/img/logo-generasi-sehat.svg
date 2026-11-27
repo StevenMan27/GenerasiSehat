@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="18" fill="url(#gs_grad)"/>
-  <path d="M32 14C23.716 14 17 20.716 17 29C17 39.25 32 50 32 50C32 50 47 39.25 47 29C47 20.716 40.284 14 32 14Z" fill="#FFFFFF" fill-opacity="0.18"/>
-  <circle cx="27.5" cy="25.5" r="4.5" fill="#FFFFFF"/>
-  <circle cx="37.5" cy="28.5" r="3.5" fill="#DCE9FD"/>
-  <path d="M20.5 38.5C20.5 33.806 24.306 30 29 30H30.5C33.8 30 36.66 31.88 38.04 34.63C39.2 33.62 40.72 33 42.38 33C45.48 33 48 35.52 48 38.62V40C48 41.1 47.1 42 46 42H22.5C21.4 42 20.5 41.1 20.5 40V38.5Z" fill="#FFFFFF"/>
-  <rect x="29.5" y="16" width="5" height="11" rx="2" fill="#FFFFFF" opacity="0.92"/>
-  <rect x="26.5" y="19" width="11" height="5" rx="2" fill="#FFFFFF" opacity="0.92"/>
   <defs>
-    <linearGradient id="gs_grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4686EC"/>
-      <stop offset="1" stop-color="#1A3969"/>
+    <linearGradient id="gsBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A8DF2"/>
+      <stop offset="1" stop-color="#2563EB"/>
     </linearGradient>
   </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gsBg)"/>
+  <!-- Symmetrical Protective Heart Silhouette -->
+  <path d="M32 51.5C31.1 51.5 30.2 51.1 29.4 50.5C19.8 42.8 13.5 35.1 13.5 26.2C13.5 19.8 18.5 14.8 24.8 14.8C27.9 14.8 30.5 16.2 32 18.4C33.5 16.2 36.1 14.8 39.2 14.8C45.5 14.8 50.5 19.8 50.5 26.2C50.5 35.1 44.2 42.8 34.6 50.5C33.8 51.1 32.9 51.5 32 51.5Z" fill="#FFFFFF"/>
+  <!-- Mother & Child Negative-Space Embrace + Medical Cross -->
+  <path d="M30.5 21.5C26.2 21.5 22.8 25.1 22.8 29.6C22.8 35.6 27.6 41.2 32 45.2C36.4 41.2 41.2 35.6 41.2 29.6C41.2 26.5 39.3 24 36.5 24C34.4 24 32.8 25.4 32.3 27.3C31.9 24 31.4 21.5 30.5 21.5Z" fill="#2F6FE4"/>
+  <circle cx="29" cy="27.2" r="2.6" fill="#FFFFFF"/>
+  <circle cx="35.8" cy="30.2" r="2.1" fill="#FFFFFF"/>
+  <path d="M30.6 35H33.4V37.6H36V40.4H33.4V43H30.6V40.4H28V37.6H30.6V35Z" fill="#FFFFFF"/>
 </svg>

@@ -1135,7 +1135,7 @@
 
       sidebarEl.innerHTML =
         '<a href="../dashboard/index.html" class="bidan-brand">' +
-          '<img src="../../shared/img/logo-generasi-sehat.svg" alt="Logo Generasi Sehat">' +
+          '<img src="../../shared/img/logo-generasi-sehat.png" alt="Logo Generasi Sehat">' +
           '<div>' +
             '<div class="bidan-brand-title">Generasi Sehat</div>' +
             '<div class="bidan-brand-sub">Portal Layanan Bidan KIA</div>' +
